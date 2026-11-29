@@ -121,3 +121,7 @@ DATABASE_URL=postgres://127.0.0.1:5432/aihot_test npm test
 ## 授權與商標
 
 程式碼採 [MIT 授權](LICENSE)。**AIHOT 名稱與 Logo 不在 MIT 授權範圍內**；自行部署時請改用自己的品牌。第三方字型與標誌歸原權利人所有，詳見 [NOTICE](NOTICE) 與 [NOTICE.md](NOTICE.md)。
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
