@@ -532,7 +532,7 @@ function showNoscriptPictures(document: Doc) {
 }
 
 /** The words of a button that only says what a click on its picture does. */
-const ZOOM_LABEL = /^(?:(?:zoom|in|expand|enlarge|view|open|full|size|image|photo|picture|\d+)\s*)+$/i;
+const ZOOM_LABEL = /^(?:(?:zoom|in|expand|enlarge|view|open|full|size|image|photo|picture|\d)\s*)+$/i;
 
 /**
  * Readability removes every button, and a picture the page opens larger on a click sits in one: the button went
