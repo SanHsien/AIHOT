@@ -184,3 +184,8 @@
 | 101 | [1dcf1db](https://github.com/KKKKhazix/AIHOT/commit/1dcf1db770029c0282f39ca08cf4afc86d224176) | adopt | 修正新診斷在 null／純量層呼叫 Object.keys 的錯誤；先在 16c433f 版本重現 null 包體 TypeError，再套修正通過。 |
 | 102 | [59c3d52](https://github.com/KKKKhazix/AIHOT/commit/59c3d526b79329eafd6e01159b38427543f15ddb) | defer | 104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 觸發：G10（見 ROADMAP）。 |
 | 103 | [bc57d79](https://github.com/KKKKhazix/AIHOT/commit/bc57d793fb4d3e35fbe908d59514664b3539b0e7) | defer | 修英文版側欄／TabBar、分欄與 sectionLabelIn 優先穩定 key；沒有 59c3d52 的雙語介面不可單獨套用。 觸發：G10（見 ROADMAP）。 |
+
+## 2026-12-09：CodeQL 告警 #56（ReDoS）修正、#57 駁回
+
+- **#56 `packages/backend/src/content/extract.ts` 的 `ZOOM_LABEL`（高）——真問題，已修**：`/^(?:(?:zoom|…|\d+)\s*)+$/i` 把 `\d+` 放在 `+` 群組裡，`"0"×40 + "x"` 這種按鈕文字會讓比對指數回溯、整個擷取卡死；按鈕文字來自抓回來的網頁，來源不可控。把 `\d+` 改成 `\d`（接受的字串集合不變：`(\d\s*)+` 與 `(\d+\s*)+` 等價，但每種切法唯一）。回歸測試放在**新檔** `tests/zoom-label-redos.standalone.test.ts`（上游持有的 `article-components` 測試檔不動，避免新增 `docs/DIVERGENCE.md` 分岔列）：修正前同一段內容跑 90 秒仍沒結束，修正後 2 項通過；`tools\dev_check.ps1` 通過。`extract.ts` 已登記在 `DIVERGENCE.md`，這是同檔內再加一處修補，跟進上游時以此為準保留 `\d`。
+- **#57（`tests/egress-proxy.standalone.test.ts`，`used in tests`，嚴重）**：測試用的本機 router 把請求轉給同一個測試裡建的假 DNS／上游，不是產品程式。
