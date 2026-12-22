@@ -1,5 +1,7 @@
 # 專案覆核紀錄（REVIEW.md）
 
+2026-12-22：`b5c5a6f` 修復 Dependabot #39、#40（Vite 8.3.7）與 #36–38（css-what 8.1.0），補齊 PR #18 缺少的根鎖檔更新。上游檢查 run 48301991721 的未審差異已記入 docs/UPSTREAM.md，嚴格檢查通過。
+
 > 覆核日期：2026-10-28（上游同步至 `79d962e`）
 > 覆核範圍：上游 `ce83484..79d962e`（PR #273–#275）同步、41 筆 CodeQL 逐筆判讀、fork 自有程式（`tools/`、`scripts/`、`.github/workflows/`、fork 的前端修正）深度掃描；前一輪為 `cc66cce..ce83484` 整樹同步
 > 維持方式：latest-only（只留最新覆核現狀）
