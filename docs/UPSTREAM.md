@@ -1,5 +1,529 @@
 # 上游審查紀錄
 
+## 2026-12-22 巡檢
+
+審查範圍為 `bc57d79..d1b852b`，產品整合底仍為 `7140b6f` 加既有修補。上游只有 main，沒有 tag、release 或開放中的新 PR、issue。原失敗 run 48301991721 偵測到未審變動，保留原檢查與觸發條件。
+
+採納 c6d182c 的 Vite 8.3.7，以 npm 重鎖。666a67a、aacc61a、b3c2350、9b46dcd 的 cross-spawn 7.1.2、fast-xml-parser 5.12.1 及其鎖檔、semver 6.3.2 已有相應版本。上游仍含 css-what 6.2.2 與 8.0.0，fork 將 cheerio-select、css-select 與 linkedom 鏈統一到 8.1.0。fork PR #18 只改 manifest，run 49891303717 的 npm ci 明列 Vite 與 PostCSS 不一致，採等價更新。
+
+|類別|裁決依據|
+|---|---|
+| 介面 | 保留現行單語路由、鍵盤及離線導覽。整合雙語或新版頁面前先驗證 SSR、水合、手機及返回導覽。 |
+| 資料 | 保留現有資料結構、排程與預算熔斷。先用有資料的 0127 庫驗證遷移、重入及付費回執。 |
+| 內容 | 採集、時間、正文及清洗規則會改變入選內容。等有同一批公開信源快照可作前後比對再移植。 |
+| 部署 | 沿用分離的 Web/API、管理後台與既有代理。先在隔離環境驗證部署拓撲、信任邊界及回復流程。 |
+| 工具 | 保留 fork 檢查、鎖檔與現有測試。更新工具鏈時先比對 Node 24、Windows 與 CI 覆蓋率。 |
+| 通知 | 保留現行投遞行為。啟用新目的地前先以本機假服務驗證去重、限流及重試。 |
+| 相依 | 已核對版本，保留本 fork 的 npm 解析結果，不套用整份上游鎖檔。 |
+
+### Issue 裁決
+
+23 筆均為 closed。以下按影響範圍記錄，關閉狀態本身不作為修復證據。
+
+- #386、#485、#606 涉及全文推送、Google News 與 Firecrawl。未指定這些來源或付費服務，不新增出網。
+- #389、#391、#396、#594 是榜單、開發過程與費用討論，無現行功能修補。
+- #394、#516、#593、#673、#675 涉及安裝圖示、英文狀態與窄螢幕。英文站尚未啟用，圖示與手機導覽併介面組。
+- #400、#401、#402 涉及重跑成本、備份及回執保存。資料組先驗證回復及帳務，未採自動刪除。
+- #428、#481 對應前輪代理與 JSON 診斷修補，見 42bf1c9 及 16c433f。#478 涉及語言判斷，併內容組雙語樣本驗證。
+- #558 的月份切換見 2f3413b，#674 的水合前圖片失敗見第 204 筆。介面組需先在現有路由重現。
+- #651 見 6ec8744、c2a92eb。本 fork 的 apps/web/server.ts 仍代理至 API 並設定 x-real-ip，不能直接套用單程序部署設定。併部署組驗證可信代理。
+- #663 指出的 ai-products 字串未見於現行 reports/edition.ts，不引入新版 taxonomy。#681 見最後三筆，資料組需以中斷後未評分的文章驗證恢復，避免重複計費。
+
+### Commit 裁決
+
+序號按 Git 拓撲反序（舊至新）。路徑列舉最多兩個，檔數含測試。除相依列以外均延後，理由與驗收條件見上表。
+
+|序|SHA|類別|檔數|涉及路徑|
+|---|---|---|---|---|
+| 1 | 5a245e1 | 介面 | 34 | `apps/api/src/routes/site.ts`、`apps/web/app/features/feed/ReadingGroup.tsx` |
+| 2 | 81056ac | 介面 | 5 | `apps/web/app/lib/i18n.ts`、`packages/backend/src/editorial/english.ts` |
+| 3 | 7266c0f | 介面 | 20 | `apps/web/app/components/icons.tsx`、`apps/web/app/components/shell/EnglishHint.tsx` |
+| 4 | a5b7123 | 介面 | 4 | `industry/prompts/translate-copy-en.md`、`packages/backend/src/editorial/english.ts` |
+| 5 | eeb306a | 介面 | 1 | `packages/contracts/src/site-config.ts` |
+| 6 | b3e1378 | 介面 | 12 | `apps/api/src/routes/feeds.ts`、`apps/web/app/features/agent/panels.tsx` |
+| 7 | bae95ec | 介面 | 4 | `apps/web/app/features/agent/panels.tsx`、`apps/web/tests/report-discovery.test.ts` |
+| 8 | abd8ae6 | 介面 | 11 | `apps/api/src/routes/agent.ts`、`apps/api/src/routes/mcp.ts` |
+| 9 | 64dea9a | 介面 | 12 | `apps/api/src/routes/og.ts`、`apps/web/app/features/item/PosterSheet.tsx` |
+| 10 | 7b6db10 | 介面 | 2 | `apps/web/app/features/agent/panels.tsx`、`apps/web/tests/report-discovery.test.ts` |
+| 11 | 61f9ae8 | 介面 | 6 | `apps/api/src/routes/og.ts`、`packages/backend/src/media/og.ts` |
+| 12 | 436a70f | 介面 | 18 | `apps/api/src/routes/site.ts`、`apps/web/app/components/shell/LanguageSwitch.tsx` |
+| 13 | eda0842 | 資料 | 2 | `packages/backend/src/publication/agent.ts`、`packages/backend/src/publication/pool.ts` |
+| 14 | 964d4be | 介面 | 4 | `apps/web/app/features/feed/Filters.tsx`、`apps/web/app/lib/seo.ts` |
+| 15 | 0fd505a | 資料 | 1 | `database/migrations/0189_story_signals_article_idx.sql` |
+| 16 | 2184634 | 資料 | 2 | `database/migrations/0190_reports_daily_items_idx.sql`、`packages/backend/src/publication/reports.ts` |
+| 17 | ff90c34 | 介面 | 4 | `packages/backend/src/editorial/english.ts`、`packages/backend/src/publication/hot.ts` |
+| 18 | 1dc5340 | 介面 | 13 | `apps/web/app/features/report/ReportLayout.tsx`、`apps/web/app/features/report/ReportNav.tsx` |
+| 19 | bcfd8e6 | 介面 | 3 | `packages/backend/src/modules.ts`、`packages/backend/src/publication/sitemap.ts` |
+| 20 | 5758564 | 資料 | 9 | `packages/backend/src/admin/content.ts`、`packages/backend/src/editorial/analyze.ts` |
+| 21 | 1602440 | 資料 | 2 | `packages/backend/src/admin/models.ts`、`packages/backend/src/providers/prices.ts` |
+| 22 | fbf3957 | 資料 | 3 | `database/migrations/0191_english_copy_names_idx.sql`、`packages/backend/src/editorial/english.ts` |
+| 23 | 6cafe77 | 資料 | 7 | `database/migrations/0192_fetch_runs_running.sql`、`database/migrations/0193_job_runs_running.sql` |
+| 24 | 3e5c210 | 介面 | 8 | `apps/api/src/routes/og.ts`、`apps/web/app/app.css` |
+| 25 | fff6771 | 介面 | 57 | `apps/api/src/routes/agent.ts`、`apps/api/src/routes/feeds.ts` |
+| 26 | 7e701d8 | 介面 | 14 | `apps/api/src/routes/site.ts`、`apps/web/app/components/shell/Sidebar.tsx` |
+| 27 | 72b0483 | 資料 | 2 | `packages/backend/src/operations/alerts.ts`、`tests/alerts.test.ts` |
+| 28 | c7c2531 | 介面 | 48 | `apps/web/app/app.css`、`apps/web/app/components/icons.tsx` |
+| 29 | f9216dd | 介面 | 8 | `apps/web/app/components/shell/Chrome.tsx`、`apps/web/app/components/shell/Sidebar.tsx` |
+| 30 | 5a59b8e | 介面 | 58 | `apps/web/app/app.css`、`apps/web/app/components/shell/Chrome.tsx` |
+| 31 | 5ffe226 | 資料 | 3 | `packages/backend/src/publication/pool.ts`、`packages/backend/src/publication/v1.ts` |
+| 32 | 225b601 | 介面 | 3 | `apps/web/app/components/shell/Sidebar.tsx`、`apps/web/app/components/shell/nav.ts` |
+| 33 | efd08df | 介面 | 4 | `apps/web/app/features/feed/DayList.tsx`、`apps/web/app/features/feed/FeedItem.tsx` |
+| 34 | 97e1f93 | 介面 | 14 | `apps/api/src/routes/media.ts`、`apps/web/app/features/item/ArticleBody.tsx` |
+| 35 | 6d3c06f | 介面 | 6 | `apps/api/src/routes/site.ts`、`apps/web/app/lib/local-state.ts` |
+| 36 | d7db3ee | 介面 | 1 | `packages/backend/src/events/copy.ts` |
+| 37 | 64c7b42 | 介面 | 2 | `apps/web/app/features/changelog/text.tsx`、`apps/web/app/routes/changelog.tsx` |
+| 38 | 56fcd19 | 介面 | 3 | `apps/web/app/components/ui/TopicLinks.tsx`、`apps/web/app/routes/item.tsx` |
+| 39 | 82c8f61 | 介面 | 5 | `apps/api/src/routes/agent.ts`、`apps/api/src/routes/mcp.ts` |
+| 40 | 1f58a6e | 介面 | 3 | `apps/api/src/routes/feeds.ts`、`packages/backend/src/publication/feeds.ts` |
+| 41 | cfbe6b8 | 介面 | 1 | `apps/web/app/components/ui/FilterSearch.tsx` |
+| 42 | 73773f3 | 介面 | 7 | `apps/web/app/components/shell/PhoneBar.tsx`、`apps/web/app/components/shell/TabBar.tsx` |
+| 43 | f83f02a | 部署 | 2 | `apps/web/server.ts`、`apps/web/tests/cache.test.ts` |
+| 44 | 85e00a8 | 工具 | 1 | `tests/architecture.test.ts` |
+| 45 | 4f36431 | 工具 | 2 | `tests/topic-fixtures.ts`、`tests/topics-withdrawal.test.ts` |
+| 46 | 7edccfc | 資料 | 3 | `packages/backend/src/operations/grouping.ts`、`packages/backend/src/operations/recover.ts` |
+| 47 | 7711f7a | 工具 | 1 | `tests/architecture.test.ts` |
+| 48 | 78ed666 | 資料 | 8 | `packages/backend/src/notify/feishu.ts`、`packages/backend/src/operations/alerts.ts` |
+| 49 | 6d6350c | 介面 | 41 | `apps/api/src/http/respond.ts`、`apps/api/src/routes/agent.ts` |
+| 50 | 91a1f49 | 部署 | 163 | `apps/api/src/app.ts`、`apps/api/src/http/respond.ts` |
+| 51 | 06d75c6 | 內容 | 2 | `packages/backend/src/sources/dates.ts`、`tests/source-dates.standalone.test.ts` |
+| 52 | 73ad1bb | 內容 | 2 | `packages/backend/src/sources/dates.ts`、`tests/source-dates.standalone.test.ts` |
+| 53 | 8a346f4 | 內容 | 2 | `packages/backend/src/sources/dates.ts`、`tests/source-dates.standalone.test.ts` |
+| 54 | 85bb0ae | 內容 | 2 | `packages/backend/src/sources/dates.ts`、`tests/source-dates.standalone.test.ts` |
+| 55 | 646f402 | 內容 | 2 | `packages/backend/src/sources/dates.ts`、`tests/source-dates.standalone.test.ts` |
+| 56 | 0e01bf2 | 內容 | 1 | `apps/web/app/routes/item.tsx` |
+| 57 | 5cdd967 | 介面 | 5 | `apps/web/app/components/BrandMark.tsx`、`apps/web/app/entry.server.tsx` |
+| 58 | dcbad08 | 資料 | 1 | `apps/web/app/routes/feedback.tsx` |
+| 59 | 7e93ac4 | 介面 | 3 | `apps/web/app/routes/item-original.tsx`、`apps/web/app/routes/item.tsx` |
+| 60 | 716878b | 介面 | 1 | `apps/web/app/features/agent/panels.tsx` |
+| 61 | 9508667 | 內容 | 1 | `docs/sources.md` |
+| 62 | 504da0f | 內容 | 2 | `packages/backend/src/sources/rss.ts`、`tests/sources.standalone.test.ts` |
+| 63 | 6249115 | 內容 | 2 | `packages/backend/src/sources/rss.ts`、`tests/sources.standalone.test.ts` |
+| 64 | 4dcba71 | 內容 | 2 | `packages/backend/src/sources/rss.ts`、`tests/sources.standalone.test.ts` |
+| 65 | 7741878 | 內容 | 2 | `packages/backend/src/sources/rss.ts`、`tests/sources.standalone.test.ts` |
+| 66 | 7679d46 | 內容 | 2 | `packages/backend/src/sources/rss.ts`、`tests/sources.standalone.test.ts` |
+| 67 | b17fbb7 | 內容 | 2 | `packages/backend/src/sources/rss.ts`、`tests/sources.standalone.test.ts` |
+| 68 | b61982f | 內容 | 2 | `packages/backend/src/sources/rss.ts`、`tests/sources.standalone.test.ts` |
+| 69 | 205f144 | 內容 | 2 | `packages/backend/src/lib/text.ts`、`tests/text.standalone.test.ts` |
+| 70 | ee232b9 | 內容 | 2 | `packages/backend/src/lib/text.ts`、`tests/text.standalone.test.ts` |
+| 71 | 30b2138 | 內容 | 2 | `packages/backend/src/lib/text.ts`、`tests/text.standalone.test.ts` |
+| 72 | 4897ab0 | 內容 | 2 | `packages/backend/src/lib/text.ts`、`tests/text.standalone.test.ts` |
+| 73 | be06cec | 內容 | 3 | `packages/backend/src/content/extract.ts`、`packages/backend/src/providers/jina.ts` |
+| 74 | 75b6897 | 資料 | 8 | `database/migrations/0194_receipts_autovacuum.sql`、`packages/backend/src/operations/backup.ts` |
+| 75 | 79f3a9e | 資料 | 27 | `database/migrations/0195_publications_searchable_updated_idx.sql`、`database/migrations/0196_publications_blocked_idx.sql` |
+| 76 | af060f2 | 資料 | 4 | `database/migrations/0198_publications_updated_idx.sql`、`packages/backend/src/publication/publish.ts` |
+| 77 | 2f3413b | 介面 | 2 | `apps/web/app/routes/report-latest.tsx`、`apps/web/tests/navigation-performance.test.ts` |
+| 78 | 2cd0567 | 工具 | 3 | `apps/web/package.json`、`package-lock.json` |
+| 79 | 360273b | 工具 | 2 | `apps/web/package.json`、`package-lock.json` |
+| 80 | 666a67a | 相依 | 1 | `package-lock.json` |
+| 81 | a608276 | 內容 | 2 | `packages/backend/src/content/sanitize.ts`、`tests/sources.standalone.test.ts` |
+| 82 | 9e87382 | 內容 | 2 | `packages/backend/src/content/sanitize.ts`、`tests/sources.standalone.test.ts` |
+| 83 | bf39e76 | 內容 | 2 | `packages/backend/src/content/sanitize.ts`、`tests/sources.standalone.test.ts` |
+| 84 | 8ec59c9 | 內容 | 2 | `packages/backend/src/content/sanitize.ts`、`tests/sources.standalone.test.ts` |
+| 85 | a2c41a5 | 內容 | 2 | `packages/backend/src/content/sanitize.ts`、`tests/sources.standalone.test.ts` |
+| 86 | 96a1629 | 內容 | 2 | `packages/backend/src/content/sanitize.ts`、`tests/sources.standalone.test.ts` |
+| 87 | c1fab32 | 內容 | 2 | `packages/backend/src/content/sanitize.ts`、`tests/sources.standalone.test.ts` |
+| 88 | c6c4c57 | 內容 | 2 | `packages/backend/src/content/sanitize.ts`、`tests/sources.standalone.test.ts` |
+| 89 | 1c65c0c | 內容 | 2 | `packages/backend/src/content/sanitize.ts`、`tests/sources.standalone.test.ts` |
+| 90 | 6080d6b | 內容 | 2 | `packages/backend/src/content/sanitize.ts`、`tests/sources.standalone.test.ts` |
+| 91 | a4af5ac | 工具 | 1 | `AGENTS.md` |
+| 92 | b86cd84 | 介面 | 7 | `apps/web/app/features/item/ItemChrome.tsx`、`apps/web/app/routes/item.tsx` |
+| 93 | 0389b27 | 資料 | 7 | `packages/backend/src/events/relate.ts`、`packages/backend/src/providers/receipts.ts` |
+| 94 | 66a7a84 | 內容 | 2 | `packages/backend/src/sources/json-list.ts`、`tests/sources.standalone.test.ts` |
+| 95 | e4b3ba3 | 介面 | 1 | `apps/web/app/components/ui/MentionText.tsx` |
+| 96 | aacc61a | 相依 | 1 | `packages/backend/package.json` |
+| 97 | b3c2350 | 相依 | 1 | `package-lock.json` |
+| 98 | 9e04fd5 | 工具 | 2 | `.github/workflows/check.yml`、`package.json` |
+| 99 | 536bc75 | 工具 | 1 | `tests/import-graph.ts` |
+| 100 | c7d99c7 | 資料 | 6 | `packages/backend/src/operations/alerts.ts`、`packages/backend/src/sources/collect.ts` |
+| 101 | dc395fe | 資料 | 8 | `apps/api/src/main.ts`、`apps/worker/src/schedules.ts` |
+| 102 | 16b55cd | 部署 | 2 | `apps/api/src/media-main.ts`、`apps/web/tests/timeline-unread.test.ts` |
+| 103 | e7af599 | 資料 | 2 | `packages/backend/src/publication/pool.ts`、`packages/backend/src/publication/search-index.ts` |
+| 104 | 8900354 | 介面 | 11 | `apps/api/src/routes/site.ts`、`apps/api/src/routes/v1.ts` |
+| 105 | 91f91e7 | 部署 | 21 | `apps/api/src/app.ts`、`apps/api/src/http/origin-cache.ts` |
+| 106 | ebebcf7 | 資料 | 7 | `apps/worker/src/schedules.ts`、`packages/backend/src/sources/collect.ts` |
+| 107 | 75e0639 | 資料 | 20 | `packages/backend/src/lib/cache-notify.ts`、`packages/backend/src/lib/cache.ts` |
+| 108 | b1a64a8 | 部署 | 31 | `apps/api/src/app.ts`、`apps/api/src/http/origin-cache.ts` |
+| 109 | ccd6b87 | 資料 | 43 | `apps/worker/src/main.ts`、`apps/worker/src/schedules.ts` |
+| 110 | 2a3fd61 | 部署 | 13 | `apps/api/src/app.ts`、`apps/api/src/media-main.ts` |
+| 111 | d3b3ed9 | 部署 | 16 | `apps/web/app/entry.server.tsx`、`apps/web/app/lib/admin.server.ts` |
+| 112 | fafdb65 | 部署 | 2 | `.env.example`、`docs/deploy.md` |
+| 113 | 47cbc38 | 資料 | 52 | `database/migrations/0226_drop_pool_search_direct_trgm_idx.sql`、`database/migrations/0227_drop_pool_search_body_trgm_idx.sql` |
+| 114 | 3e80a29 | 工具 | 2 | `tests/architecture.test.ts`、`tests/databases.ts` |
+| 115 | c40be54 | 資料 | 5 | `packages/backend/src/events/related.ts`、`packages/contracts/src/response-cache.ts` |
+| 116 | 8fdfcd7 | 工具 | 1 | `tests/events.test.ts` |
+| 117 | a1f1db8 | 工具 | 1 | `.github/workflows/check.yml` |
+| 118 | a648d32 | 介面 | 1 | `apps/web/app/components/shell/MoreMenu.tsx` |
+| 119 | 4a0641f | 通知 | 4 | `packages/backend/src/jobs/notify.ts`、`packages/backend/src/notify/feishu.ts` |
+| 120 | fe1e162 | 介面 | 4 | `apps/web/app/app.css`、`apps/web/app/components/shell/EnglishHint.tsx` |
+| 121 | 692410d | 資料 | 4 | `industry/taxonomy.ts`、`packages/backend/src/reports/edition.ts` |
+| 122 | 531c3c5 | 介面 | 17 | `apps/web/app/features/report/ReportPaper.tsx`、`apps/web/app/features/report/format.ts` |
+| 123 | e6b3424 | 介面 | 15 | `apps/api/src/routes/site.ts`、`apps/web/app/features/feed/FeedItem.tsx` |
+| 124 | d1d647e | 資料 | 4 | `packages/backend/src/notify/deliver.ts`、`packages/backend/src/notify/selected-content.ts` |
+| 125 | 4edffe3 | 資料 | 5 | `packages/backend/src/events/group.ts`、`packages/backend/src/events/recall.ts` |
+| 126 | dc0585f | 介面 | 11 | `apps/api/src/routes/site.ts`、`apps/web/app/features/item/StoryFollowups.tsx` |
+| 127 | 69cc726 | 介面 | 12 | `apps/api/src/routes/site.ts`、`apps/web/app/features/feed/DayList.tsx` |
+| 128 | 4e185fb | 介面 | 10 | `apps/api/src/routes/site.ts`、`apps/web/app/lib/api.server.ts` |
+| 129 | 6e86e3f | 內容 | 3 | `packages/backend/src/content/readable.ts`、`packages/backend/src/content/sanitize.ts` |
+| 130 | b06a316 | 通知 | 6 | `.env.example`、`apps/worker/src/schedules.ts` |
+| 131 | 17bc9f0 | 通知 | 3 | `apps/worker/src/schedules.ts`、`packages/backend/src/notify/reports.ts` |
+| 132 | 34098cc | 部署 | 3 | `apps/web/tests/cache-serving.test.ts`、`packages/contracts/src/http-cache.ts` |
+| 133 | 9487c34 | 資料 | 14 | `database/migrations/0266_article_discoveries_source_discovered_idx.sql`、`packages/backend/src/content/readable.ts` |
+| 134 | bb681bf | 內容 | 1 | `packages/backend/src/lib/http-fetch.ts` |
+| 135 | 07b3630 | 工具 | 1 | `tests/agent-wake.test.ts` |
+| 136 | 8ab8f8b | 資料 | 3 | `packages/backend/src/modules.ts`、`packages/backend/src/sources/config-keys.ts` |
+| 137 | 03a3bba | 資料 | 46 | `apps/worker/src/schedules.ts`、`database/migrations/0275_embeddings_vec_i8.sql` |
+| 138 | 2c678fa | 資料 | 5 | `.env.example`、`docs/customize.md` |
+| 139 | cf1609c | 部署 | 72 | `apps/api/src/http/origin-cache.ts`、`apps/api/src/http/respond.ts` |
+| 140 | 3c94e20 | 資料 | 4 | `industry/taxonomy.ts`、`packages/backend/src/events/graph.ts` |
+| 141 | dbc3681 | 介面 | 32 | `apps/api/src/routes/site.ts`、`apps/api/src/routes/static.ts` |
+| 142 | 9122943 | 介面 | 14 | `apps/api/src/routes/site.ts`、`apps/web/app/components/shell/Sidebar.tsx` |
+| 143 | c062ef7 | 資料 | 2 | `packages/backend/src/editorial/policy.ts`、`packages/backend/src/editorial/translate.ts` |
+| 144 | c106491 | 介面 | 12 | `apps/api/src/http/english-demand.ts`、`apps/api/src/routes/site.ts` |
+| 145 | 64de363 | 部署 | 11 | `apps/api/src/http/origin-cache.ts`、`apps/web/app/lib/ssr-cache.server.ts` |
+| 146 | 6d184a3 | 資料 | 16 | `packages/backend/src/admin/retention.ts`、`packages/backend/src/content/extract.ts` |
+| 147 | 2e6c310 | 資料 | 8 | `packages/backend/src/content/materials.ts`、`packages/backend/src/operations/retention.ts` |
+| 148 | 1ca1e92 | 資料 | 15 | `database/migrations/0285_publications_stripped_images.sql`、`packages/backend/src/editorial/analyze.ts` |
+| 149 | 35ba3a2 | 資料 | 16 | `industry/prompts/prefilter.md`、`industry/prompts/rules-structure.md` |
+| 150 | 8e30d45 | 部署 | 9 | `packages/backend/src/editorial/english.ts`、`packages/backend/src/lib/cache-notify.ts` |
+| 151 | 727dde4 | 介面 | 4 | `apps/web/app/components/shell/Chrome.tsx`、`apps/web/app/components/ui/Page.tsx` |
+| 152 | 4b38469 | 資料 | 14 | `apps/web/tests/article-outline.test.ts`、`database/migrations/0286_media_displays.sql` |
+| 153 | cd233e7 | 資料 | 38 | `apps/worker/src/schedules.ts`、`database/migrations/0288_drop_reports_daily_items_idx.sql` |
+| 154 | 5effb33 | 資料 | 6 | `.env.example`、`README.en.md` |
+| 155 | 8a8a5a6 | 部署 | 28 | `apps/api/src/routes/mcp.ts`、`apps/api/src/routes/media.ts` |
+| 156 | 727d1d2 | 部署 | 2 | `.env.example`、`docs/deploy.md` |
+| 157 | 3db75d7 | 資料 | 6 | `apps/api/src/main.ts`、`apps/worker/src/main.ts` |
+| 158 | da3fb0e | 資料 | 34 | `apps/worker/src/main.ts`、`apps/worker/src/schedules.ts` |
+| 159 | 0b10a0b | 內容 | 18 | `packages/backend/src/content/extract.ts`、`packages/backend/src/content/readable.ts` |
+| 160 | d5b3c40 | 部署 | 52 | `apps/api/src/app.ts`、`apps/api/src/main.ts` |
+| 161 | 721fba8 | 部署 | 12 | `.env.example`、`README.en.md` |
+| 162 | 5f929f3 | 介面 | 14 | `apps/web/app/features/about/SignalRiver.canvas.ts`、`apps/web/app/features/about/SignalRiver.tsx` |
+| 163 | ff55989 | 部署 | 22 | `apps/api/src/app.ts`、`apps/api/src/http/origin-cache.ts` |
+| 164 | bac8245 | 部署 | 7 | `.env.example`、`.github/workflows/check.yml` |
+| 165 | f1f8f7f | 部署 | 7 | `apps/api/src/app.ts`、`apps/api/src/http/l0-snapshots.ts` |
+| 166 | ea64424 | 內容 | 1 | `packages/backend/src/jobs/sources.ts` |
+| 167 | 6376503 | 資料 | 1 | `packages/backend/src/publication/search-index.ts` |
+| 168 | 9c15365 | 內容 | 3 | `packages/backend/src/content/extract.ts`、`packages/backend/src/content/web-page.ts` |
+| 169 | 979f751 | 介面 | 3 | `apps/web/app/components/shell/MoreMenu.tsx`、`apps/web/app/components/shell/Sidebar.tsx` |
+| 170 | 29d2a6c | 資料 | 9 | `packages/backend/src/jobs/queue.ts`、`packages/backend/src/modules.ts` |
+| 171 | 8c9cc63 | 介面 | 6 | `apps/api/src/routes/site.ts`、`apps/web/app/routes/topic.tsx` |
+| 172 | 3a113c4 | 資料 | 6 | `apps/api/src/http/l0-snapshots.ts`、`packages/backend/src/publication/items.ts` |
+| 173 | 0b8a069 | 部署 | 4 | `packages/backend/src/lib/http-fetch.ts`、`packages/backend/src/providers/llm.ts` |
+| 174 | 74d5d6d | 資料 | 8 | `apps/api/src/http/l0-snapshots.ts`、`apps/web/app/routes/all.tsx` |
+| 175 | 7cfd17b | 內容 | 3 | `packages/backend/src/lib/image-url.ts`、`packages/backend/src/media/images.ts` |
+| 176 | cbf5c6d | 介面 | 2 | `apps/web/app/features/feed/DayList.tsx`、`apps/web/tests/navigation-performance.test.ts` |
+| 177 | e6df5b0 | 資料 | 2 | `packages/backend/src/notify/selected-content.ts`、`tests/x-original-posts.test.ts` |
+| 178 | 7ea6cb7 | 資料 | 1 | `packages/backend/src/reports/edition.ts` |
+| 179 | 8ed8c35 | 資料 | 5 | `packages/backend/src/operations/alerts.ts`、`packages/backend/src/providers/llm.ts` |
+| 180 | 6ec8744 | 部署 | 2 | `deploy/Caddyfile`、`docs/deploy.md` |
+| 181 | c2a92eb | 部署 | 1 | `deploy/Caddyfile` |
+| 182 | e84a7a9 | 通知 | 2 | `.env.example`、`docs/deploy.md` |
+| 183 | 8070719 | 通知 | 1 | `docs/deploy.md` |
+| 184 | 34f6e90 | 資料 | 2 | `packages/backend/src/sources/collect.ts`、`tests/source-uses.test.ts` |
+| 185 | 54fab74 | 介面 | 6 | `apps/api/src/http/web.ts`、`apps/web/app/entry.server.tsx` |
+| 186 | 5451b31 | 介面 | 2 | `apps/web/app/lib/motion.ts`、`apps/web/tests/motion.test.ts` |
+| 187 | 05e5287 | 介面 | 2 | `apps/web/app/components/shell/nav.ts`、`packages/contracts/src/i18n.ts` |
+| 188 | 5cfb1ab | 介面 | 2 | `apps/web/app/lib/local-state.ts`、`apps/web/tests/local-state.test.ts` |
+| 189 | 5929a22 | 內容 | 4 | `packages/backend/src/sources/config-keys.ts`、`packages/backend/src/sources/json-list.ts` |
+| 190 | 401fe63 | 資料 | 2 | `apps/web/app/lib/restore.ts`、`apps/web/tests/restore.test.ts` |
+| 191 | 3e1abc0 | 資料 | 2 | `packages/backend/src/content/materials.ts`、`packages/backend/src/modules.ts` |
+| 192 | a1f5634 | 資料 | 2 | `industry/taxonomy.ts`、`packages/backend/src/reports/edition.ts` |
+| 193 | 3d7826e | 資料 | 1 | `docs/deploy.md` |
+| 194 | dcdf674 | 介面 | 2 | `apps/web/app/components/ui/IntentLink.tsx`、`apps/web/tests/navigation-performance.test.ts` |
+| 195 | bc7ef55 | 介面 | 6 | `apps/web/app/features/agent/module-parts.ts`、`apps/web/app/modules.ts` |
+| 196 | b62184c | 介面 | 2 | `packages/backend/src/publication/llms.ts`、`packages/contracts/src/mentions.ts` |
+| 197 | c6d182c | 相依 | 2 | `apps/web/package.json`、`package-lock.json` |
+| 198 | 9b46dcd | 相依 | 1 | `package-lock.json` |
+| 199 | b8563eb | 內容 | 3 | `packages/backend/src/lib/http-fetch.ts`、`packages/backend/src/media/images.ts` |
+| 200 | 785c432 | 介面 | 2 | `apps/api/src/http/web.ts`、`tests/web-error-logging.standalone.test.ts` |
+| 201 | dd225a9 | 介面 | 3 | `apps/web/app/lib/stream-compat.ts`、`apps/web/app/root.tsx` |
+| 202 | 58bc37f | 介面 | 4 | `apps/web/app/lib/stream-compat.ts`、`apps/web/app/root.tsx` |
+| 203 | 9577f42 | 工具 | 1 | `package-lock.json` |
+| 204 | 842f1ef | 介面 | 8 | `apps/web/app/components/ui/Picture.tsx`、`apps/web/app/components/ui/SourceAvatar.tsx` |
+| 205 | d92458f | 介面 | 6 | `apps/web/app/components/shell/PhoneBar.tsx`、`apps/web/app/components/shell/Sidebar.tsx` |
+| 206 | 4d50103 | 介面 | 4 | `apps/web/app/features/search/SearchOverlay.tsx`、`apps/web/app/lib/local-state.ts` |
+| 207 | 761c233 | 資料 | 4 | `packages/backend/src/editorial/analyze.ts`、`packages/backend/src/jobs/content.ts` |
+| 208 | 694e491 | 資料 | 5 | `packages/backend/src/content/materials.ts`、`packages/backend/src/jobs/content.ts` |
+| 209 | d1b852b | 資料 | 3 | `packages/backend/src/content/materials.ts`、`packages/backend/src/jobs/content.ts` |
+
+### PR 裁決
+
+全狀態查詢。按 head 與共同祖先比對，270 份 PR 及 209 份 commit 的新增行掃描未見長空白藏碼、超長行、動態求值、全域 require 或長編碼命中。這只涵蓋上述模式。已合併的依 merge SHA 連回本批或前次審查，不重套。
+
+|PR|head|檔數|差異例|結論|
+|---|---|---|---|---|
+| #384 | 789ea0c30ef8 | 3 | `apps/web/app/features/about/SignalRiver.tsx`、`apps/web/app/features/report/Halftone.tsx` | 合併 a500884，前批已涵蓋 |
+| #385 | f593e15f1ded | 16 | `apps/worker/src/main.ts`、`packages/backend/src/editorial/translate.ts` | 合併 2f9df7e，前批已涵蓋 |
+| #387 | 22236fc1f01e | 158 | `.dockerignore`、`.env.example` | 拒絕整包 158 檔的推送與容器改造，未授權信源全文。 |
+| #388 | 4c81e492baea | 2 | `packages/backend/src/editorial/translate.ts`、`tests/translate.test.ts` | 合併 2697657，前批已涵蓋 |
+| #390 | d6dc3852368f | 2 | `AGENTS.md`、`README.en.md` | 合併 83b32d3，前批已涵蓋 |
+| #392 | 8ff6781c129b | 2 | `package-lock.json`、`packages/backend/package.json` | 合併 d342846，前批已涵蓋 |
+| #393 | 6f77c3ee797e | 3 | `packages/backend/src/notify/agent.ts`、`packages/backend/src/notify/feishu.ts` | 合併 26e9e24，前批已涵蓋 |
+| #395 | ebcc203c7120 | 1 | `apps/web/app/components/ui/Score.tsx` | 合併 e385794，前批已涵蓋 |
+| #397 | 8f4fb8cc051b | 5 | `apps/api/src/http/respond.ts`、`apps/web/app/lib/seo.ts` | 合併 11da55c，前批已涵蓋 |
+| #398 | d082f0b262d5 | 2 | `packages/backend/src/operations/backup.ts`、`tests/backup-multipart.test.ts` | 延後 S3 分段上傳，先驗證中斷清理及還原。 |
+| #399 | bddce9a3da4a | 2 | `packages/backend/src/jobs/queue.ts`、`tests/queue-recovery.test.ts` | 合併 1596c52，前批已涵蓋 |
+| #403 | 5cac5b6b6427 | 8 | `apps/web/app/components/shell/Sidebar.tsx`、`apps/web/app/lib/local-state.ts` | 合併 70d1349，前批已涵蓋 |
+| #404 | b53d7e208415 | 1 | `apps/web/app/components/shell/Sidebar.tsx` | 合併 af712e5，前批已涵蓋 |
+| #405 | 343cf8da8c8a | 1 | `apps/web/app/components/ui/Presence.tsx` | 合併 860ee12，前批已涵蓋 |
+| #406 | ca3495c85345 | 1 | `apps/web/app/routes/starred.tsx` | 合併 ad5472c，前批已涵蓋 |
+| #407 | 884b93e12e96 | 1 | `apps/web/app/routes/starred.tsx` | 合併 e3bd0ad，前批已涵蓋 |
+| #408 | 96e3f1c09189 | 4 | `apps/web/app/lib/local-state.ts`、`packages/backend/src/lib/url.ts` | 合併 02c4843，前批已涵蓋 |
+| #409 | 86659bb50aeb | 1 | `apps/web/app/components/ui/modal.ts` | 合併 7be84c2，前批已涵蓋 |
+| #410 | cc76f1e9b730 | 2 | `apps/web/app/modules.ts`、`apps/web/app/routes/starred.tsx` | 合併 cb5d4e5，前批已涵蓋 |
+| #411 | 1ea6e1d57483 | 3 | `apps/web/app/features/report/ReportPaper.tsx`、`apps/web/app/routes/item.tsx` | 合併 a9f7faa，前批已涵蓋 |
+| #412 | 79fd4eeb441e | 2 | `apps/web/app/modules.ts`、`apps/web/app/routes/starred.tsx` | 合併 4468bb5，前批已涵蓋 |
+| #413 | 6d40bafaffd6 | 2 | `packages/backend/src/jobs/events.ts`、`packages/backend/src/operations/backup.ts` | 合併 76e3b6e，前批已涵蓋 |
+| #414 | f327f5579894 | 6 | `database/migrations/0140_embeddings_text_hash_idx.sql`、`packages/backend/src/operations/retention.ts` | 合併 a22aba8，前批已涵蓋 |
+| #415 | 5cd378629cd1 | 27 | `.env.example`、`apps/api/src/app.ts` | 合併 e01104c，前批已涵蓋 |
+| #416 | 8ed8423da541 | 4 | `database/migrations/0146_drop_admin_sessions_auth_claims.sql`、`database/migrations/0147_drop_admin_users_feishu_union_id.sql` | 合併 6c6c9ea，前批已涵蓋 |
+| #417 | aed7ac50f3ea | 2 | `packages/backend/src/notify/agent.ts`、`tests/agent-wake.test.ts` | 合併 df278f6，前批已涵蓋 |
+| #418 | 716c5f99fc6f | 7 | `apps/web/server.ts`、`apps/web/tests/cache.test.ts` | 合併 84ed3a2，前批已涵蓋 |
+| #419 | a7212680c088 | 3 | `database/migrations/0149_admin_sessions_auth_method_drop_check.sql`、`database/migrations/0150_admin_sessions_auth_method_add_check.sql` | 合併 f8fe46e，前批已涵蓋 |
+| #420 | 0beb336d9ff0 | 1 | `AGENTS.md` | 合併 594c7ce，前批已涵蓋 |
+| #421 | 303fa7e77808 | 2 | `packages/backend/src/operations/backup.ts`、`tests/backup-multipart.test.ts` | 合併 a600101，前批已涵蓋 |
+| #422 | 7bf834c33df3 | 24 | `database/migrations/0151_publications_suppress_original.sql`、`packages/backend/src/admin/content.ts` | 合併 2184557，前批已涵蓋 |
+| #423 | c75b19ac6e8a | 19 | `apps/api/src/routes/admin-auth.ts`、`apps/web/app/lib/admin.server.ts` | 合併 209417b，前批已涵蓋 |
+| #424 | c3606733e46f | 26 | `.env.example`、`industry/prompts/rank-project-description.md` | 拒絕混入產業資料的補檔版，見 #426。 |
+| #425 | a01e82c409bc | 28 | `.env.example`、`apps/worker/src/schedules.ts` | 拒絕混入評分提示的補檔版，見 #427。 |
+| #426 | 90e241c97496 | 9 | `.env.example`、`packages/backend/src/operations/alerts.ts` | 延後靜默刊告警，需驗證補跑不重複發布。 |
+| #427 | 6f6d13c1444a | 6 | `.env.example`、`apps/worker/src/schedules.ts` | 延後每日上限與模型時窗，需與回執預算一同驗證。 |
+| #429 | 271a7b987801 | 5 | `.env.example`、`packages/backend/src/config.ts` | 合併 700f7c7，前批已涵蓋 |
+| #430 | 65d63ff132f0 | 7 | `apps/web/app/lib/admin.server.ts`、`apps/web/app/routes/admin/layout.tsx` | 合併 6e4c692，前批已涵蓋 |
+| #431 | 19724240fc4d | 7 | `scripts/eval-extract.ts`、`tests/api-error-logging.standalone.test.ts` | 合併 148d227，前批已涵蓋 |
+| #432 | daad31c431b0 | 20 | `apps/web/app/routes/admin/source-new.tsx`、`apps/web/app/routes/admin/source.tsx` | 合併 909d8cb，前批已涵蓋 |
+| #433 | bccb99ce47c2 | 6 | `packages/backend/src/modules.ts`、`packages/backend/src/operations/retention.ts` | 合併 ecc3cca，前批已涵蓋 |
+| #434 | 71cdab4bb6e4 | 2 | `packages/backend/src/notify/feishu.ts`、`packages/backend/src/operations/alerts.ts` | 合併 a977870，前批已涵蓋 |
+| #435 | 2d6bafa27aee | 16 | `scripts/eval-extract.ts`、`tests/analyze-kill.test.ts` | 合併 541c0fa，前批已涵蓋 |
+| #436 | 63d26742fdcc | 3 | `apps/web/app/features/admin/ui.tsx`、`database/migrations/0153_drop_sources_first_party.sql` | 合併 cee2dbb，前批已涵蓋 |
+| #437 | 65c038c730a4 | 1 | `scripts/seed.ts` | 合併 7b23e31，前批已涵蓋 |
+| #438 | 57f72e99d070 | 8 | `database/migrations/0154_drop_stories_action.sql`、`database/migrations/0155_drop_stories_frame.sql` | 合併 adf92d1，前批已涵蓋 |
+| #439 | 4ea1ddfb19e8 | 2 | `packages/backend/src/media/imgproxy.ts`、`tests/media-performance.test.ts` | 合併 eff4ce9，前批已涵蓋 |
+| #440 | 3efa54a790b4 | 13 | `database/migrations/0162_drop_stories_latest.sql`、`database/migrations/0163_drop_story_digests_latest.sql` | 合併 7c3d557，前批已涵蓋 |
+| #441 | e6a594230b04 | 12 | `apps/api/src/routes/static.ts`、`apps/web/app/features/admin/toast.tsx` | 合併 816159b，前批已涵蓋 |
+| #442 | a7b6487bc60d | 19 | `apps/web/tests/local-state.test.ts`、`tests/admin-reads.test.ts` | 合併 3c44d42，前批已涵蓋 |
+| #443 | 3c3cad150252 | 2 | `packages/backend/src/sources/rss.ts`、`tests/sources.standalone.test.ts` | 合併 ed4a838，前批已涵蓋 |
+| #444 | a947dadb6bd4 | 3 | `apps/web/package.json`、`package-lock.json` | 合併 7fa763d，前批已涵蓋 |
+| #445 | 2d2543bc5d33 | 6 | `apps/web/app/routes/admin/content-item.tsx`、`packages/backend/src/admin/content.ts` | 合併 fe46be3，前批已涵蓋 |
+| #446 | dd2987761e45 | 2 | `database/migrations/0169_drop_selected_ledger_visible_at.sql`、`packages/backend/src/publication/publish.ts` | 合併 04a3d42，前批已涵蓋 |
+| #447 | 48e024299079 | 2 | `packages/backend/src/lib/http-fetch.ts`、`packages/backend/src/providers/socialdata.ts` | 合併 0c6f287，前批已涵蓋 |
+| #448 | d0f46a0b37e3 | 2 | `packages/backend/src/editorial/input.ts`、`tests/media-performance.test.ts` | 合併 7b446b1，前批已涵蓋 |
+| #449 | f47a07e30cf5 | 2 | `packages/backend/src/content/sanitize.ts`、`tests/sources.standalone.test.ts` | 合併 4c6e9e1，前批已涵蓋 |
+| #450 | d2422d86d8bb | 37 | `Dockerfile`、`apps/web/tests/web-server.ts` | 拒絕 OPCHOT 客製品牌、信源及 systemd 服務。 |
+| #452 | 95797acc8d8b | 3 | `packages/backend/src/lib/http-fetch.ts`、`packages/backend/src/providers/socialdata.ts` | 合併 88b114d，前批已涵蓋 |
+| #453 | d1db602938cd | 31 | `apps/web/app/components/shell/PhoneBar.tsx`、`apps/web/app/components/ui/Tabs.tsx` | 合併 5bd2965，前批已涵蓋 |
+| #454 | 40fe8373f78c | 12 | `apps/web/app/features/feed/Filters.tsx`、`apps/web/app/lib/seo.ts` | 合併 e0554b6，前批已涵蓋 |
+| #455 | f7bbeee056a7 | 2 | `README.md`、`docs/deploy.md` | 不新增未採用的 OpenDesign Go 部署範例。 |
+| #456 | 92015515f4cd | 13 | `apps/web/app/routes/admin/models.tsx`、`packages/backend/src/admin/content.ts` | 合併 529d3e3，前批已涵蓋 |
+| #457 | f28ecc3596f7 | 69 | `apps/api/src/routes/agent.ts`、`apps/api/src/routes/mcp.ts` | 合併 9cffdf6，前批已涵蓋 |
+| #458 | ea6acdf91a67 | 1 | `.github/workflows/check.yml` | 合併 eebe155，前批已涵蓋 |
+| #459 | c2658ea4763d | 1 | `tests/model-failover.test.ts` | 合併 4c0de98，前批已涵蓋 |
+| #460 | 7ed5b1963c6b | 2 | `packages/backend/src/reports/correct.ts`、`tests/category-corrections.test.ts` | 合併 1f746d6，前批已涵蓋 |
+| #461 | b9ffc88d5171 | 3 | `README.en.md`、`README.ja.md` | 合併 aec61a4，前批已涵蓋 |
+| #462 | 31894da09db8 | 2 | `packages/backend/src/operations/alerts.ts`、`tests/alerts.test.ts` | 合併 6fa2845，前批已涵蓋 |
+| #463 | c80b3b8d4f3a | 11 | `packages/backend/src/content/materials.ts`、`packages/backend/src/lib/url.ts` | 合併 6f96144，前批已涵蓋 |
+| #464 | ad822c40f40c | 1 | `tests/events.test.ts` | 合併 13f8602，前批已涵蓋 |
+| #465 | dec8eaf4e02c | 1 | `scripts/eval-extract.ts` | 合併 cf0b73e，前批已涵蓋 |
+| #466 | 52e2c32b303b | 4 | `tests/architecture.test.ts`、`tests/source-debt.ts` | 合併 6aa93e9，前批已涵蓋 |
+| #467 | 4d2e3c4bb32c | 79 | `apps/web/app/app.css`、`apps/web/app/components/shell/PhoneBar.tsx` | 合併 24a8147，前批已涵蓋 |
+| #468 | 53104ab482f8 | 19 | `Dockerfile`、`docker-compose.override.yml` | 延後 Trending 模組，未選用該信源與快照遷移。 |
+| #469 | c4fbb76622a0 | 44 | `apps/web/tests/article-outline.test.ts`、`apps/web/tests/cache.test.ts` | 合併 9139ad3，前批已涵蓋 |
+| #470 | 3a980a028b91 | 43 | `apps/web/app/app.css`、`apps/web/app/components/shell/PhoneBar.tsx` | 合併 1e7cc02，前批已涵蓋 |
+| #471 | 7faae88f9ecc | 7 | `apps/web/tests/navigation-performance.test.ts`、`tests/architecture.test.ts` | 合併 dd81a99，前批已涵蓋 |
+| #472 | bcda715d128b | 8 | `database/migrations/0184_publications_suppressed_body_summary.sql`、`packages/backend/src/editorial/translate.ts` | 合併 f3d7c29，前批已涵蓋 |
+| #473 | f95047930975 | 1 | `tests/media-performance.test.ts` | 合併 b6bb047，前批已涵蓋 |
+| #474 | 5574baf5559f | 2 | `packages/backend/src/operations/alerts.ts`、`tests/alerts.test.ts` | 合併 2776be6，前批已涵蓋 |
+| #475 | 8632c1a28c93 | 8 | `apps/web/tests/cache.test.ts`、`tests/architecture.test.ts` | 合併 34646eb，前批已涵蓋 |
+| #476 | 6c2799f54b62 | 26 | `apps/api/src/routes/feedback.ts`、`apps/api/src/routes/mcp.ts` | 合併 6f01a81，前批已涵蓋 |
+| #477 | e737106fcb99 | 2 | `packages/backend/src/operations/alerts.ts`、`tests/alerts.test.ts` | 合併 a1fbcb4，前批已涵蓋 |
+| #479 | 3ba66794c8f9 | 2 | `packages/backend/src/lib/text.ts`、`tests/text.standalone.test.ts` | 合併 645e4db，前批已涵蓋 |
+| #480 | 4eab49cb6694 | 2 | `packages/backend/src/events/group.ts`、`tests/events.test.ts` | 合併 005bd78，前批已涵蓋 |
+| #482 | 6ed5ae23659c | 3 | `docs/sources.md`、`packages/backend/src/sources/json-list.ts` | 合併 1dcf1db，前批已涵蓋 |
+| #483 | f72d5160c113 | 4 | `apps/web/app/components/shell/MoreMenu.tsx`、`apps/web/app/components/shell/Sidebar.tsx` | 合併 4e03f81，前批已涵蓋 |
+| #484 | 01a974ed18f3 | 4 | `apps/web/app/components/shell/FontSelect.tsx`、`apps/web/app/components/shell/MoreMenu.tsx` | 合併 9bad98b，前批已涵蓋 |
+| #486 | dd35ea03ee30 | 4 | `docs/deploy.md`、`package-lock.json` | 合併 65c6550，前批已涵蓋 |
+| #487 | 74b4acd7670e | 5 | `packages/backend/src/admin/sources.ts`、`packages/backend/src/sources/collect.ts` | 延後 Google News 解碼，新增出網路徑須先驗證代理及私網防護。 |
+| #488 | 49bcee36dcfa | 104 | `apps/web/app/components/shell/Chrome.tsx`、`apps/web/app/components/shell/FontSelect.tsx` | 合併 59c3d52，前批已涵蓋 |
+| #489 | f52dcc421d8a | 8 | `apps/web/app/components/shell/Sidebar.tsx`、`apps/web/app/components/shell/TabBar.tsx` | 合併 bc57d79，前批已涵蓋 |
+| #490 | 5b2e0d0a83af | 34 | `apps/api/src/routes/site.ts`、`apps/web/app/features/feed/ReadingGroup.tsx` | 合併 5a245e1，見第 1 筆 |
+| #491 | f83b11a32267 | 5 | `apps/web/app/lib/i18n.ts`、`packages/backend/src/editorial/english.ts` | 合併 81056ac，見第 2 筆 |
+| #492 | 423bb8490ba4 | 20 | `apps/web/app/components/icons.tsx`、`apps/web/app/components/shell/EnglishHint.tsx` | 合併 7266c0f，見第 3 筆 |
+| #493 | fd8d73fe1ec7 | 4 | `industry/prompts/translate-copy-en.md`、`packages/backend/src/editorial/english.ts` | 合併 a5b7123，見第 4 筆 |
+| #494 | 5ef4ad136d6b | 1 | `packages/contracts/src/site-config.ts` | 合併 eeb306a，見第 5 筆 |
+| #495 | 8778464f167b | 12 | `apps/api/src/routes/feeds.ts`、`apps/web/app/features/agent/panels.tsx` | 合併 b3e1378，見第 6 筆 |
+| #496 | 9f604eafda01 | 4 | `apps/web/app/features/agent/panels.tsx`、`apps/web/tests/report-discovery.test.ts` | 合併 bae95ec，見第 7 筆 |
+| #497 | 00f58e1620e5 | 11 | `apps/api/src/routes/agent.ts`、`apps/api/src/routes/mcp.ts` | 合併 abd8ae6，見第 8 筆 |
+| #498 | 9696a4e18038 | 12 | `apps/api/src/routes/og.ts`、`apps/web/app/features/item/PosterSheet.tsx` | 合併 64dea9a，見第 9 筆 |
+| #499 | 1fd8d46f71b4 | 2 | `apps/web/app/features/agent/panels.tsx`、`apps/web/tests/report-discovery.test.ts` | 合併 7b6db10，見第 10 筆 |
+| #500 | 40f2fe71afe9 | 6 | `apps/api/src/routes/og.ts`、`packages/backend/src/media/og.ts` | 合併 61f9ae8，見第 11 筆 |
+| #501 | 652ea5df5bc0 | 18 | `apps/api/src/routes/site.ts`、`apps/web/app/components/shell/LanguageSwitch.tsx` | 合併 436a70f，見第 12 筆 |
+| #502 | 7e2d812c5797 | 2 | `packages/backend/src/publication/agent.ts`、`packages/backend/src/publication/pool.ts` | 合併 eda0842，見第 13 筆 |
+| #503 | 2d986515c56f | 4 | `apps/web/app/features/feed/Filters.tsx`、`apps/web/app/lib/seo.ts` | 合併 964d4be，見第 14 筆 |
+| #504 | 617cc3552f83 | 1 | `database/migrations/0189_story_signals_article_idx.sql` | 合併 0fd505a，見第 15 筆 |
+| #505 | 8b477bdc214b | 2 | `database/migrations/0190_reports_daily_items_idx.sql`、`packages/backend/src/publication/reports.ts` | 合併 2184634，見第 16 筆 |
+| #506 | 59957ba906a0 | 4 | `packages/backend/src/editorial/english.ts`、`packages/backend/src/publication/hot.ts` | 合併 ff90c34，見第 17 筆 |
+| #507 | 0daab8129155 | 13 | `apps/web/app/features/report/ReportLayout.tsx`、`apps/web/app/features/report/ReportNav.tsx` | 合併 1dc5340，見第 18 筆 |
+| #508 | 57c0bb769ec8 | 3 | `packages/backend/src/modules.ts`、`packages/backend/src/publication/sitemap.ts` | 合併 bcfd8e6，見第 19 筆 |
+| #509 | 225e93be0f7b | 9 | `packages/backend/src/admin/content.ts`、`packages/backend/src/editorial/analyze.ts` | 合併 5758564，見第 20 筆 |
+| #510 | 018db3e839c4 | 2 | `packages/backend/src/admin/models.ts`、`packages/backend/src/providers/prices.ts` | 合併 1602440，見第 21 筆 |
+| #511 | 91ea74f4678a | 3 | `database/migrations/0191_english_copy_names_idx.sql`、`packages/backend/src/editorial/english.ts` | 合併 fbf3957，見第 22 筆 |
+| #512 | 7a6a5593c239 | 7 | `database/migrations/0192_fetch_runs_running.sql`、`database/migrations/0193_job_runs_running.sql` | 合併 6cafe77，見第 23 筆 |
+| #513 | adbe168470a7 | 8 | `apps/api/src/routes/og.ts`、`apps/web/app/app.css` | 合併 3e5c210，見第 24 筆 |
+| #514 | 8584e74dd898 | 57 | `apps/api/src/routes/agent.ts`、`apps/api/src/routes/feeds.ts` | 合併 fff6771，見第 25 筆 |
+| #515 | c09982c9aae5 | 14 | `apps/api/src/routes/site.ts`、`apps/web/app/components/shell/Sidebar.tsx` | 合併 7e701d8，見第 26 筆 |
+| #517 | 897e0fb3ad3b | 2 | `packages/backend/src/operations/alerts.ts`、`tests/alerts.test.ts` | 合併 72b0483，見第 27 筆 |
+| #518 | 7825f8de99d5 | 48 | `apps/web/app/app.css`、`apps/web/app/components/icons.tsx` | 合併 c7c2531，見第 28 筆 |
+| #519 | 941c871ddefb | 8 | `apps/web/app/components/shell/Chrome.tsx`、`apps/web/app/components/shell/Sidebar.tsx` | 合併 f9216dd，見第 29 筆 |
+| #520 | 0b9a9673e580 | 58 | `apps/web/app/app.css`、`apps/web/app/components/shell/Chrome.tsx` | 合併 5a59b8e，見第 30 筆 |
+| #521 | 519ae440d34d | 3 | `packages/backend/src/publication/pool.ts`、`packages/backend/src/publication/v1.ts` | 合併 5ffe226，見第 31 筆 |
+| #522 | a2f02deaff4c | 3 | `apps/web/app/components/shell/Sidebar.tsx`、`apps/web/app/components/shell/nav.ts` | 合併 225b601，見第 32 筆 |
+| #523 | 93c4eec53999 | 4 | `apps/web/app/features/feed/DayList.tsx`、`apps/web/app/features/feed/FeedItem.tsx` | 合併 efd08df，見第 33 筆 |
+| #524 | 46e4c0e535be | 1 | `apps/web/app/components/ui/MentionText.tsx` | 改追正式 e4b3ba3 的網址換行，併介面驗收。 |
+| #525 | e39138a88805 | 14 | `apps/api/src/routes/media.ts`、`apps/web/app/features/item/ArticleBody.tsx` | 合併 97e1f93，見第 34 筆 |
+| #526 | 168a8ffa1d6a | 6 | `apps/api/src/routes/site.ts`、`apps/web/app/lib/local-state.ts` | 合併 6d3c06f，見第 35 筆 |
+| #527 | 2f8c8a14a06a | 1 | `packages/backend/src/events/copy.ts` | 合併 d7db3ee，見第 36 筆 |
+| #528 | 2f1b17654e59 | 2 | `apps/web/app/features/changelog/text.tsx`、`apps/web/app/routes/changelog.tsx` | 合併 64c7b42，見第 37 筆 |
+| #529 | 0bd41a1ff63c | 3 | `apps/web/app/components/ui/TopicLinks.tsx`、`apps/web/app/routes/item.tsx` | 合併 56fcd19，見第 38 筆 |
+| #530 | 5386a45331b4 | 5 | `apps/api/src/routes/agent.ts`、`apps/api/src/routes/mcp.ts` | 合併 82c8f61，見第 39 筆 |
+| #531 | a7c8fa1c7457 | 3 | `apps/api/src/routes/feeds.ts`、`packages/backend/src/publication/feeds.ts` | 合併 1f58a6e，見第 40 筆 |
+| #532 | 0af421d70921 | 1 | `apps/web/app/components/ui/FilterSearch.tsx` | 合併 cfbe6b8，見第 41 筆 |
+| #533 | 4e336d56d811 | 7 | `apps/web/app/components/shell/PhoneBar.tsx`、`apps/web/app/components/shell/TabBar.tsx` | 合併 73773f3，見第 42 筆 |
+| #534 | e247f09d7b71 | 2 | `apps/web/server.ts`、`apps/web/tests/cache.test.ts` | 合併 f83f02a，見第 43 筆 |
+| #535 | edfd3dc6756a | 1 | `tests/architecture.test.ts` | 合併 85e00a8，見第 44 筆 |
+| #536 | bb1356365f6c | 2 | `tests/topic-fixtures.ts`、`tests/topics-withdrawal.test.ts` | 合併 4f36431，見第 45 筆 |
+| #537 | b4f5e3067517 | 3 | `packages/backend/src/operations/grouping.ts`、`packages/backend/src/operations/recover.ts` | 合併 7edccfc，見第 46 筆 |
+| #538 | 849ef638c649 | 1 | `tests/architecture.test.ts` | 合併 7711f7a，見第 47 筆 |
+| #539 | b33a695e2032 | 8 | `packages/backend/src/notify/feishu.ts`、`packages/backend/src/operations/alerts.ts` | 合併 78ed666，見第 48 筆 |
+| #540 | 18bde86bb51c | 41 | `apps/api/src/http/respond.ts`、`apps/api/src/routes/agent.ts` | 合併 6d6350c，見第 49 筆 |
+| #541 | c9a19b21e2cd | 163 | `apps/api/src/app.ts`、`apps/api/src/http/respond.ts` | 合併 91a1f49，見第 50 筆 |
+| #542 | 3bd544548eff | 2 | `packages/backend/src/sources/dates.ts`、`tests/source-dates.standalone.test.ts` | 合併 8a346f4，見第 53 筆 |
+| #543 | 6a7b7bf54bc5 | 2 | `packages/backend/src/sources/dates.ts`、`tests/source-dates.standalone.test.ts` | 合併 646f402，見第 55 筆 |
+| #544 | 0c7ea29cd278 | 1 | `docs/sources.md` | 合併 9508667，見第 61 筆 |
+| #545 | 74d2af6d67d9 | 2 | `packages/backend/src/sources/rss.ts`、`tests/sources.standalone.test.ts` | 合併 b61982f，見第 68 筆 |
+| #546 | 7c66c46d8138 | 1 | `apps/web/app/routes/item.tsx` | 合併 0e01bf2，見第 56 筆 |
+| #547 | 6254a68aba30 | 5 | `apps/web/app/components/BrandMark.tsx`、`apps/web/app/entry.server.tsx` | 合併 5cdd967，見第 57 筆 |
+| #548 | 94783f266b1b | 1 | `apps/web/app/routes/feedback.tsx` | 合併 dcbad08，見第 58 筆 |
+| #549 | 14540278c2e0 | 3 | `apps/web/app/routes/item-original.tsx`、`apps/web/app/routes/item.tsx` | 合併 7e93ac4，見第 59 筆 |
+| #550 | 12a8da11bab7 | 1 | `apps/web/app/features/agent/panels.tsx` | 合併 716878b，見第 60 筆 |
+| #551 | 30fe01b7d06c | 1 | `README.md` | 不為第三方站點增加背書。 |
+| #552 | 77a5f2649662 | 2 | `packages/backend/src/lib/text.ts`、`tests/text.standalone.test.ts` | 合併 4897ab0，見第 72 筆 |
+| #553 | 6176be30ba92 | 3 | `packages/backend/src/content/extract.ts`、`packages/backend/src/providers/jina.ts` | 合併 be06cec，見第 73 筆 |
+| #554 | b2eb30a36e03 | 1 | `apps/web/package.json` | 已由 fork 5d99003 採用 8.5.1。 |
+| #555 | 67c6a415dcbb | 3 | `apps/web/package.json`、`package-lock.json` | 合併 360273b，見第 79 筆 |
+| #556 | d78d12551351 | 8 | `database/migrations/0194_receipts_autovacuum.sql`、`packages/backend/src/operations/backup.ts` | 合併 75b6897，見第 74 筆 |
+| #557 | b4a5c001b3c1 | 27 | `database/migrations/0195_publications_searchable_updated_idx.sql`、`database/migrations/0196_publications_blocked_idx.sql` | 合併 79f3a9e，見第 75 筆 |
+| #559 | e9852d5918e8 | 2 | `apps/web/app/routes/report-latest.tsx`、`apps/web/tests/navigation-performance.test.ts` | 合併 2f3413b，見第 77 筆 |
+| #560 | 9907d48d4fd0 | 4 | `database/migrations/0198_publications_updated_idx.sql`、`packages/backend/src/publication/publish.ts` | 合併 af060f2，見第 76 筆 |
+| #561 | e939cc8d95ea | 1 | `package-lock.json` | 合併 666a67a，見第 80 筆 |
+| #562 | 283f81af7aab | 2 | `packages/backend/src/content/sanitize.ts`、`tests/sources.standalone.test.ts` | 合併 6080d6b，見第 90 筆 |
+| #563 | 473663a3335a | 1 | `AGENTS.md` | 合併 a4af5ac，見第 91 筆 |
+| #564 | 72d95edf43f7 | 7 | `apps/web/app/features/item/ItemChrome.tsx`、`apps/web/app/routes/item.tsx` | 合併 b86cd84，見第 92 筆 |
+| #566 | 4689a70768e3 | 7 | `packages/backend/src/events/relate.ts`、`packages/backend/src/providers/receipts.ts` | 合併 0389b27，見第 93 筆 |
+| #567 | 03d04726a93c | 2 | `packages/backend/src/sources/json-list.ts`、`tests/sources.standalone.test.ts` | 合併 66a7a84，見第 94 筆 |
+| #568 | 7dac6253691b | 1 | `apps/web/app/components/ui/MentionText.tsx` | 合併 e4b3ba3，見第 95 筆 |
+| #569 | d025578743c6 | 2 | `package-lock.json`、`packages/backend/package.json` | 合併 b3c2350，見第 97 筆 |
+| #571 | a42a8d2f194c | 2 | `.github/workflows/check.yml`、`package.json` | 合併 9e04fd5，見第 98 筆 |
+| #572 | 38dffcf7c8e5 | 1 | `tests/import-graph.ts` | 合併 536bc75，見第 99 筆 |
+| #573 | 7bec7fdd4046 | 6 | `packages/backend/src/operations/alerts.ts`、`packages/backend/src/sources/collect.ts` | 合併 c7d99c7，見第 100 筆 |
+| #574 | 8b1b39bd70dd | 8 | `apps/api/src/main.ts`、`apps/worker/src/schedules.ts` | 合併 dc395fe，見第 101 筆 |
+| #575 | a4be0262cdad | 2 | `apps/api/src/media-main.ts`、`apps/web/tests/timeline-unread.test.ts` | 合併 16b55cd，見第 102 筆 |
+| #576 | c3ab6d609e97 | 2 | `packages/backend/src/publication/pool.ts`、`packages/backend/src/publication/search-index.ts` | 合併 e7af599，見第 103 筆 |
+| #577 | e45525c0b7aa | 11 | `apps/api/src/routes/site.ts`、`apps/api/src/routes/v1.ts` | 合併 8900354，見第 104 筆 |
+| #578 | 06eb91124e7a | 21 | `apps/api/src/app.ts`、`apps/api/src/http/origin-cache.ts` | 合併 91f91e7，見第 105 筆 |
+| #579 | 5b43f2684ad2 | 7 | `apps/worker/src/schedules.ts`、`packages/backend/src/sources/collect.ts` | 合併 ebebcf7，見第 106 筆 |
+| #580 | bfb93abced8b | 20 | `packages/backend/src/lib/cache-notify.ts`、`packages/backend/src/lib/cache.ts` | 合併 75e0639，見第 107 筆 |
+| #581 | 9908b37e2216 | 31 | `apps/api/src/app.ts`、`apps/api/src/http/origin-cache.ts` | 合併 b1a64a8，見第 108 筆 |
+| #582 | 9eec17270019 | 43 | `apps/worker/src/main.ts`、`apps/worker/src/schedules.ts` | 合併 ccd6b87，見第 109 筆 |
+| #583 | 7d41ef8bfc46 | 13 | `apps/api/src/app.ts`、`apps/api/src/media-main.ts` | 合併 2a3fd61，見第 110 筆 |
+| #584 | 27188ab17826 | 18 | `.env.example`、`apps/web/app/entry.server.tsx` | 合併 fafdb65，見第 112 筆 |
+| #585 | 03115ed267e0 | 52 | `database/migrations/0226_drop_pool_search_direct_trgm_idx.sql`、`database/migrations/0227_drop_pool_search_body_trgm_idx.sql` | 合併 47cbc38，見第 113 筆 |
+| #586 | d3234110a741 | 2 | `tests/architecture.test.ts`、`tests/databases.ts` | 合併 3e80a29，見第 114 筆 |
+| #587 | 96469c73b2c3 | 5 | `packages/backend/src/events/related.ts`、`packages/contracts/src/response-cache.ts` | 合併 c40be54，見第 115 筆 |
+| #588 | 76fa4f29e039 | 1 | `tests/events.test.ts` | 合併 8fdfcd7，見第 116 筆 |
+| #589 | 4c1aee2778e2 | 1 | `apps/web/app/components/shell/MoreMenu.tsx` | 合併 a648d32，見第 118 筆 |
+| #590 | a69df8a1e353 | 1 | `.github/workflows/check.yml` | 合併 a1f1db8，見第 117 筆 |
+| #591 | 1d2dbcf852f9 | 4 | `packages/backend/src/jobs/notify.ts`、`packages/backend/src/notify/feishu.ts` | 合併 4a0641f，見第 119 筆 |
+| #595 | 90d823875984 | 4 | `apps/web/app/app.css`、`apps/web/app/components/shell/EnglishHint.tsx` | 合併 fe1e162，見第 120 筆 |
+| #596 | fb356d38397f | 4 | `industry/taxonomy.ts`、`packages/backend/src/reports/edition.ts` | 合併 692410d，見第 121 筆 |
+| #597 | c59e4701be89 | 17 | `apps/web/app/features/report/ReportPaper.tsx`、`apps/web/app/features/report/format.ts` | 合併 531c3c5，見第 122 筆 |
+| #598 | c5e4232319eb | 15 | `apps/api/src/routes/site.ts`、`apps/web/app/features/feed/FeedItem.tsx` | 合併 e6b3424，見第 123 筆 |
+| #599 | 61e4efc16ef8 | 4 | `packages/backend/src/notify/deliver.ts`、`packages/backend/src/notify/selected-content.ts` | 合併 d1d647e，見第 124 筆 |
+| #600 | 3382dcb6556c | 5 | `packages/backend/src/events/group.ts`、`packages/backend/src/events/recall.ts` | 合併 4edffe3，見第 125 筆 |
+| #601 | dead220a9995 | 11 | `apps/api/src/routes/site.ts`、`apps/web/app/features/item/StoryFollowups.tsx` | 合併 dc0585f，見第 126 筆 |
+| #602 | 9669b01ae84a | 12 | `apps/api/src/routes/site.ts`、`apps/web/app/features/feed/DayList.tsx` | 合併 69cc726，見第 127 筆 |
+| #603 | 324386438f35 | 10 | `apps/api/src/routes/site.ts`、`apps/web/app/lib/api.server.ts` | 合併 4e185fb，見第 128 筆 |
+| #604 | b673b0b4e790 | 3 | `packages/backend/src/content/readable.ts`、`packages/backend/src/content/sanitize.ts` | 合併 6e86e3f，見第 129 筆 |
+| #605 | 38700ea0ca83 | 6 | `.env.example`、`apps/worker/src/schedules.ts` | 合併 17bc9f0，見第 131 筆 |
+| #607 | 797f04f744e5 | 3 | `apps/web/tests/cache-serving.test.ts`、`packages/contracts/src/http-cache.ts` | 合併 34098cc，見第 132 筆 |
+| #608 | f906cd707a2e | 14 | `database/migrations/0266_article_discoveries_source_discovered_idx.sql`、`packages/backend/src/content/readable.ts` | 合併 9487c34，見第 133 筆 |
+| #609 | 6e4a4f759f14 | 1 | `packages/backend/src/lib/http-fetch.ts` | 合併 bb681bf，見第 134 筆 |
+| #610 | 2c2cab0bdabb | 1 | `tests/agent-wake.test.ts` | 合併 07b3630，見第 135 筆 |
+| #611 | 50539af36da6 | 3 | `packages/backend/src/modules.ts`、`packages/backend/src/sources/config-keys.ts` | 合併 8ab8f8b，見第 136 筆 |
+| #612 | 00ffa24953a7 | 51 | `.env.example`、`apps/worker/src/schedules.ts` | 合併 2c678fa，見第 138 筆 |
+| #613 | b25d35e32869 | 72 | `apps/api/src/http/origin-cache.ts`、`apps/api/src/http/respond.ts` | 合併 cf1609c，見第 139 筆 |
+| #614 | cced5fcaa7aa | 4 | `industry/taxonomy.ts`、`packages/backend/src/events/graph.ts` | 合併 3c94e20，見第 140 筆 |
+| #615 | 53eb1ff9ba51 | 32 | `apps/api/src/routes/site.ts`、`apps/api/src/routes/static.ts` | 合併 dbc3681，見第 141 筆 |
+| #616 | c0a1324ed250 | 14 | `apps/api/src/routes/site.ts`、`apps/web/app/components/shell/Sidebar.tsx` | 合併 9122943，見第 142 筆 |
+| #617 | e4972380e84a | 2 | `packages/backend/src/editorial/policy.ts`、`packages/backend/src/editorial/translate.ts` | 合併 c062ef7，見第 143 筆 |
+| #618 | e4e90143acc7 | 12 | `apps/api/src/http/english-demand.ts`、`apps/api/src/routes/site.ts` | 合併 c106491，見第 144 筆 |
+| #619 | fabfa5c4a563 | 11 | `apps/api/src/http/origin-cache.ts`、`apps/web/app/lib/ssr-cache.server.ts` | 合併 64de363，見第 145 筆 |
+| #620 | 3b4bb5860f9e | 16 | `packages/backend/src/admin/retention.ts`、`packages/backend/src/content/extract.ts` | 合併 6d184a3，見第 146 筆 |
+| #621 | 3bdf059d852f | 8 | `packages/backend/src/content/materials.ts`、`packages/backend/src/operations/retention.ts` | 合併 2e6c310，見第 147 筆 |
+| #622 | fbfc5bfc616e | 15 | `database/migrations/0285_publications_stripped_images.sql`、`packages/backend/src/editorial/analyze.ts` | 合併 1ca1e92，見第 148 筆 |
+| #623 | e93c6fa1e3bd | 16 | `industry/prompts/prefilter.md`、`industry/prompts/rules-structure.md` | 合併 35ba3a2，見第 149 筆 |
+| #624 | 42d2096219b8 | 9 | `packages/backend/src/editorial/english.ts`、`packages/backend/src/lib/cache-notify.ts` | 合併 8e30d45，見第 150 筆 |
+| #626 | ca7174fc6763 | 4 | `apps/web/app/components/shell/Chrome.tsx`、`apps/web/app/components/ui/Page.tsx` | 合併 727dde4，見第 151 筆 |
+| #627 | 5d422ab58597 | 14 | `apps/web/tests/article-outline.test.ts`、`database/migrations/0286_media_displays.sql` | 合併 4b38469，見第 152 筆 |
+| #628 | 7d876b1e3cbc | 44 | `.env.example`、`README.en.md` | 合併 5effb33，見第 154 筆 |
+| #629 | 9a1fcd693b34 | 30 | `.env.example`、`apps/api/src/routes/mcp.ts` | 合併 727d1d2，見第 156 筆 |
+| #630 | 6487f4a1fac8 | 6 | `apps/api/src/main.ts`、`apps/worker/src/main.ts` | 合併 3db75d7，見第 157 筆 |
+| #631 | c135c81a2a6e | 34 | `apps/worker/src/main.ts`、`apps/worker/src/schedules.ts` | 合併 da3fb0e，見第 158 筆 |
+| #632 | 273e61492579 | 18 | `packages/backend/src/content/extract.ts`、`packages/backend/src/content/readable.ts` | 合併 0b10a0b，見第 159 筆 |
+| #633 | 8b2f81767315 | 64 | `.env.example`、`README.en.md` | 合併 721fba8，見第 161 筆 |
+| #634 | 3d5184392b20 | 14 | `apps/web/app/features/about/SignalRiver.canvas.ts`、`apps/web/app/features/about/SignalRiver.tsx` | 合併 5f929f3，見第 162 筆 |
+| #635 | 5c197ed652fa | 29 | `.env.example`、`.github/workflows/check.yml` | 合併 bac8245，見第 164 筆 |
+| #636 | ebab01b41e76 | 7 | `apps/api/src/app.ts`、`apps/api/src/http/l0-snapshots.ts` | 合併 f1f8f7f，見第 165 筆 |
+| #637 | f1992243e9c0 | 1 | `packages/backend/src/jobs/sources.ts` | 合併 ea64424，見第 166 筆 |
+| #638 | aec326ba9cbc | 1 | `packages/backend/src/publication/search-index.ts` | 合併 6376503，見第 167 筆 |
+| #639 | 3ed29c12cc73 | 3 | `packages/backend/src/content/extract.ts`、`packages/backend/src/content/web-page.ts` | 合併 9c15365，見第 168 筆 |
+| #640 | 2095a10daef6 | 3 | `apps/web/app/components/shell/MoreMenu.tsx`、`apps/web/app/components/shell/Sidebar.tsx` | 合併 979f751，見第 169 筆 |
+| #641 | 71eb716dca7a | 9 | `packages/backend/src/jobs/queue.ts`、`packages/backend/src/modules.ts` | 合併 29d2a6c，見第 170 筆 |
+| #642 | 31585aa647e0 | 6 | `apps/api/src/routes/site.ts`、`apps/web/app/routes/topic.tsx` | 合併 8c9cc63，見第 171 筆 |
+| #643 | 21a80773ebb1 | 6 | `apps/api/src/http/l0-snapshots.ts`、`packages/backend/src/publication/items.ts` | 合併 3a113c4，見第 172 筆 |
+| #644 | ae55425072a3 | 4 | `packages/backend/src/lib/http-fetch.ts`、`packages/backend/src/providers/llm.ts` | 合併 0b8a069，見第 173 筆 |
+| #645 | 05d5514e52e3 | 8 | `apps/api/src/http/l0-snapshots.ts`、`apps/web/app/routes/all.tsx` | 合併 74d5d6d，見第 174 筆 |
+| #646 | adfd51b169e6 | 3 | `packages/backend/src/lib/image-url.ts`、`packages/backend/src/media/images.ts` | 合併 7cfd17b，見第 175 筆 |
+| #647 | 60bb363a04ae | 2 | `apps/web/app/features/feed/DayList.tsx`、`apps/web/tests/navigation-performance.test.ts` | 合併 cbf5c6d，見第 176 筆 |
+| #648 | 2ff747f40b92 | 2 | `packages/backend/src/notify/selected-content.ts`、`tests/x-original-posts.test.ts` | 合併 e6df5b0，見第 177 筆 |
+| #649 | 31c87a952536 | 1 | `packages/backend/src/reports/edition.ts` | 合併 7ea6cb7，見第 178 筆 |
+| #650 | dcbdc20a03c2 | 5 | `packages/backend/src/operations/alerts.ts`、`packages/backend/src/providers/llm.ts` | 合併 8ed8c35，見第 179 筆 |
+| #652 | 9caa0f4e0f12 | 2 | `deploy/Caddyfile`、`docs/deploy.md` | 合併 c2a92eb，見第 181 筆 |
+| #653 | 97224dad7fd4 | 2 | `.env.example`、`docs/deploy.md` | 合併 8070719，見第 183 筆 |
+| #654 | e240c3ac13ad | 2 | `packages/backend/src/sources/collect.ts`、`tests/source-uses.test.ts` | 合併 34f6e90，見第 184 筆 |
+| #656 | ea1096fb56ac | 6 | `apps/api/src/http/web.ts`、`apps/web/app/entry.server.tsx` | 合併 54fab74，見第 185 筆 |
+| #657 | 76612ff861c5 | 2 | `apps/web/app/lib/motion.ts`、`apps/web/tests/motion.test.ts` | 合併 5451b31，見第 186 筆 |
+| #658 | 2052d352f982 | 2 | `apps/web/app/components/shell/nav.ts`、`packages/contracts/src/i18n.ts` | 合併 05e5287，見第 187 筆 |
+| #659 | 5c325af34855 | 2 | `apps/web/app/lib/local-state.ts`、`apps/web/tests/local-state.test.ts` | 合併 5cfb1ab，見第 188 筆 |
+| #660 | ec47cac6137f | 4 | `packages/backend/src/sources/config-keys.ts`、`packages/backend/src/sources/json-list.ts` | 合併 5929a22，見第 189 筆 |
+| #661 | c8fa84061dbf | 2 | `apps/web/app/lib/restore.ts`、`apps/web/tests/restore.test.ts` | 合併 401fe63，見第 190 筆 |
+| #662 | c6fd13ff02ed | 2 | `packages/backend/src/content/materials.ts`、`packages/backend/src/modules.ts` | 合併 3e1abc0，見第 191 筆 |
+| #664 | 6fe2e267d33b | 2 | `industry/taxonomy.ts`、`packages/backend/src/reports/edition.ts` | 合併 a1f5634，見第 192 筆 |
+| #665 | e27ef73cab6d | 1 | `docs/deploy.md` | 合併 3d7826e，見第 193 筆 |
+| #666 | 4ef9e6fc02bd | 2 | `apps/web/app/components/ui/IntentLink.tsx`、`apps/web/tests/navigation-performance.test.ts` | 合併 dcdf674，見第 194 筆 |
+| #667 | 1d0fc141970c | 2 | `apps/web/package.json`、`package-lock.json` | 合併 c6d182c，見第 197 筆 |
+| #668 | 638970d1da5d | 6 | `apps/web/app/features/agent/module-parts.ts`、`apps/web/app/modules.ts` | 合併 bc7ef55，見第 195 筆 |
+| #669 | 2a6c6c01f3f2 | 2 | `packages/backend/src/publication/llms.ts`、`packages/contracts/src/mentions.ts` | 合併 b62184c，見第 196 筆 |
+| #670 | e1d93cbc5313 | 1 | `package-lock.json` | 合併 9b46dcd，見第 198 筆 |
+| #671 | 51b02689031b | 3 | `packages/backend/src/lib/http-fetch.ts`、`packages/backend/src/media/images.ts` | 合併 b8563eb，見第 199 筆 |
+| #672 | fbd7d384343b | 2 | `apps/api/src/http/web.ts`、`tests/web-error-logging.standalone.test.ts` | 合併 785c432，見第 200 筆 |
+| #676 | 303f87917959 | 3 | `apps/web/app/lib/stream-compat.ts`、`apps/web/app/root.tsx` | 合併 dd225a9，見第 201 筆 |
+| #677 | 050ccfe63267 | 5 | `apps/web/app/lib/stream-compat.ts`、`apps/web/app/root.tsx` | 合併 9577f42，見第 203 筆 |
+| #678 | 58cf2ab9d751 | 8 | `apps/web/app/components/ui/Picture.tsx`、`apps/web/app/components/ui/SourceAvatar.tsx` | 合併 842f1ef，見第 204 筆 |
+| #679 | 1ea90552b3eb | 6 | `apps/web/app/components/shell/PhoneBar.tsx`、`apps/web/app/components/shell/Sidebar.tsx` | 合併 d92458f，見第 205 筆 |
+| #680 | ea94b0f2a560 | 4 | `apps/web/app/features/search/SearchOverlay.tsx`、`apps/web/app/lib/local-state.ts` | 合併 4d50103，見第 206 筆 |
+| #682 | 4324a48c220d | 7 | `packages/backend/src/content/materials.ts`、`packages/backend/src/editorial/analyze.ts` | 合併 d1b852b，見第 209 筆 |
+
+### 2026-11-25 歷史水位
+
 最後審查：2026-11-25（commit 水位 `bc57d79`；本輪 103 筆為 6 adopt／85 defer／12 reject；PR／issue 庫存水位仍為 #383／#340，PR #375 已合併、從 open 追蹤移除，採納仍延後）。
 
 本檔只記可執行結論。機器水位與 open PR head SHA 放在 [`tools/upstream_baseline.json`](../tools/upstream_baseline.json)。相同 SHA、狀態與庫存不重審；任一項變動才重新評估。

@@ -4,15 +4,15 @@
   "branches": [
     "main"
   ],
-  "reviewed_through": "bc57d793fb4d3e35fbe908d59514664b3539b0e7",
-  "reviewed_date": "2026-11-25",
-  "reviewed_pr_through": 383,
-  "reviewed_issue_through": 340,
+  "reviewed_through": "d1b852b85114c5ded6ddd472eeba29aeeb84ad56",
+  "reviewed_date": "2026-12-22",
+  "reviewed_pr_through": 682,
+  "reviewed_issue_through": 681,
   "latest_tag": null,
   "latest_release": null,
   "reviewed_open_prs": {},
   "reviewed_open_issues": [],
-  "notes": "2026-11-25: all 103 commits in 7140b6f..bc57d79 reviewed individually: 6 adopted, 85 deferred with explicit triggers, 12 rejected with reasons. This is a REVIEW watermark, NOT whole-tree adoption. Product integration base remains 7140b6f plus existing fork patches and the two tested adoption bundles (egress a3e4349/fe9be05/23d3882/700f7c7 and JSON diagnostics 16c433f/1dcf1db). Deferred commits are listed in docs/DECISIONS.md and ROADMAP.md; do not discard them when future upstream checks report no new commits. PR/issue/branch/tag/release inventory watermarks otherwise unchanged; PR #375 is merged as bb9a507, still deferred in G1, no longer monitored as open. Keep 713caec Actions push filters. Local branch only, no push.",
+  "notes": "2026-12-22：209 筆 commit、270 筆 PR、23 筆 issue 裁決見 docs/UPSTREAM.md。review_batch 保留前輪逐筆記錄。整合底仍是 7140b6f 加 fork 修補，延後條件見 ROADMAP.md。",
   "decision_log": "docs/UPSTREAM.md",
   "monitored": [],
   "review_batch": {
