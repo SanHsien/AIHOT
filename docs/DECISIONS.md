@@ -189,3 +189,10 @@
 
 - **#56 `packages/backend/src/content/extract.ts` 的 `ZOOM_LABEL`（高）——真問題，已修**：`/^(?:(?:zoom|…|\d+)\s*)+$/i` 把 `\d+` 放在 `+` 群組裡，`"0"×40 + "x"` 這種按鈕文字會讓比對指數回溯、整個擷取卡死；按鈕文字來自抓回來的網頁，來源不可控。把 `\d+` 改成 `\d`（接受的字串集合不變：`(\d\s*)+` 與 `(\d+\s*)+` 等價，但每種切法唯一）。回歸測試放在**新檔** `tests/zoom-label-redos.standalone.test.ts`（上游持有的 `article-components` 測試檔不動，避免新增 `docs/DIVERGENCE.md` 分岔列）：修正前同一段內容跑 90 秒仍沒結束，修正後 2 項通過；`tools\dev_check.ps1` 通過。`extract.ts` 已登記在 `DIVERGENCE.md`，這是同檔內再加一處修補，跟進上游時以此為準保留 `\d`。
 - **#57（`tests/egress-proxy.standalone.test.ts`，`used in tests`，嚴重）**：測試用的本機 router 把請求轉給同一個測試裡建的假 DNS／上游，不是產品程式。
+
+## 2026-12-25：sanitize-html、parse5、domutils 套件告警
+
+- `sanitize-html` 升到 2.18.2；`overrides` 把 `parse5` 固定在 8.1.1、把要求 `domutils` 4.x 的兩條相依（`sanitize-html`、`linkedom`）固定在 4.1.2。
+- **延後**：`cheerio` 1.2.0 那條相依仍是 `domutils` 3.2.2（GHSA-67qx-9g9r-35qr、GHSA-42h4-gpjh-8xhf 等）。`cheerio-select` 2.1.0 與 `css-select` 5 需要 `domutils` 3 才有的 `isTag`，強制換成 4.1.2 時，每次查詢都會拋出 `adapter.isTag is not a function`。
+- 影響範圍：`getFeed()` 沒有用到；`.find()` 遇到大量巢狀節點時會變慢，來源是抓回來的網頁，單頁上限 16 MB。最壞情況是工作程序忙碌，不會外洩資料。
+- 重新評估：`cheerio` 或 `cheerio-select` 發布支援 `domutils` 4.1 以上的版本時。
