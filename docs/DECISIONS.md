@@ -196,3 +196,7 @@
 - **延後**：`cheerio` 1.2.0 那條相依仍是 `domutils` 3.2.2（GHSA-67qx-9g9r-35qr、GHSA-42h4-gpjh-8xhf 等）。`cheerio-select` 2.1.0 與 `css-select` 5 需要 `domutils` 3 才有的 `isTag`，強制換成 4.1.2 時，每次查詢都會拋出 `adapter.isTag is not a function`。
 - 影響範圍：`getFeed()` 沒有用到；`.find()` 遇到大量巢狀節點時會變慢，來源是抓回來的網頁，單頁上限 16 MB。最壞情況是工作程序忙碌，不會外洩資料。
 - 重新評估：`cheerio` 或 `cheerio-select` 發布支援 `domutils` 4.1 以上的版本時。
+
+## 2026-12-25：`actions/setup-node` 升到 7.2.0，取消延後
+
+原本跟著上游的 `check.yml` 停在 7.0.0。差異只有三行版本釘選，已登記在分岔清單，跟著上游沒有好處，所以改用目前版本。
