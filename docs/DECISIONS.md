@@ -225,3 +225,9 @@ GitHub 又以用量為由停用本 fork 的 Actions。近 14 天共 57 次執行
 - 修補過的套件放在 `vendor/cheerio-select/`，由根目錄 `package.json` 的 `overrides` 指向它；Dockerfile 在安裝套件前先複製這個資料夾。
 - 型別檢查、網站建置與 293 項獨立測試通過。
 - 什麼時候移除：`cheerio` 發布 1.2.0 之後、相依 `domutils` 4.1 以上的版本時，刪掉 `vendor/cheerio-select/` 與這組覆寫。
+
+## 2026-12-26：CI 只在 Windows 跑
+
+維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。本 repo 例外，`check.yml` 留在 Linux：網站是在 Linux 容器（docker compose）裡執行，Windows 上也是透過 Docker Desktop，換到 Windows runner 反而測不到實際執行環境。
+
+**重審條件**：要在 Linux 或 macOS 上實際使用時。
