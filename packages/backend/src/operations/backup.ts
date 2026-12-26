@@ -5,6 +5,7 @@ import { execFile } from "node:child_process";
 import { createHash, createHmac } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { mkdir, readdir, rm, stat } from "node:fs/promises";
+import { devNull } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { beijingDate, beijingWeekday } from "@aihot/contracts/time";
@@ -100,8 +101,9 @@ export async function runBackup(now = new Date()) {
     return false;
   }).join("&");
   await run("pg_dump", ["--format=custom", "--compress=6", "--no-owner", "--file", dump, connection.href], { env, maxBuffer: 16 * 1024 * 1024 });
-  // Verify before shipping: the archive must list cleanly.
-  await run("pg_restore", ["--list", dump], { maxBuffer: 64 * 1024 * 1024 });
+  // Verify before shipping: unpack every table's rows and discard them. Listing would read only the table of
+  // contents, which stays intact when the rows behind it are damaged or cut short.
+  await run("pg_restore", ["--file", devNull, dump]);
   const files = path.join(dir, `${name}-files-${stamp}.tar.gz`);
   // No archive when there are no attachments. A failure to read or pack existing files is
   // tried once more and otherwise reported: the database dump still ships, but the run fails.

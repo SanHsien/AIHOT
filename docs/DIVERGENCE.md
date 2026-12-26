@@ -157,7 +157,6 @@
 | `industry/taxonomy.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 91：讀者文案、topic blurb、標籤 displayTag 與 RSS／Agent 說明跨出口更新，包含 industry 自訂分類；須先確認站點文案需求並保留 timelineAt 分岔。 | 等 ROADMAP 的 G9 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 192 筆。 |
 | `industry/topics.json` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 91：讀者文案、topic blurb、標籤 displayTag 與 RSS／Agent 說明跨出口更新，包含 industry 自訂分類；須先確認站點文案需求並保留 timelineAt 分岔。 | 等 ROADMAP 的 G9 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 141 筆。 |
 | `package-lock.json` | 上游已有 fast-xml-parser 5.12.0，之後移除 motion 並新增英文站點 parser 依賴。 | npm 重鎖 Vite 8.3.7 與 css-what 8.1.0，移除 6.2.2、8.0.0。 保留現行鎖檔，四個 XML 解析套件原與上游 d342846 相同，後經 Dependabot #15 把 fast-xml-parser 升到 5.12.1 及連動套件（見 packages/backend/package.json 列）；motion 仍供現行介面使用。 | 不重複升級 XML 套件；動畫移除及英文站點尚未整合，不能只換鎖檔。 | 依 ROADMAP 的 G4／G10 觸發條件同步 manifest 與鎖檔，執行本機 npm ci 及完整 gate；等效才刪列。 本批末次變動見第 203 筆。 |
-| `packages/backend/package.json` | `sanitize-html` 固定在修補版 2.18.2（GHSA-8g6g-w2rq-xcmc），取代 Dependabot PR 20 | 上游自己升到 2.18.2 以上時，改回上游版本 |  |  |
 | `package.json` | bc57d79 已含本批更新。 | 以 npm overrides 統一 css-what 8.1.0（#36–38），兩條依賴鏈原生支援修補版後移除。 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 99：新增 ENGLISH=null 與 Babel parser，為英文版準備設定；尚未要求雙語站，需連同後續 104 檔路由與翻譯契約驗。 | 等 ROADMAP 的 G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 98 筆。 |
 | `packages/backend/src/admin/auth.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 33, 38：preview 與 admin 都禁止共用快取，分開 devPrincipal，無管理頁時不承認舊管理員 session；依附灰頁授權新機制。 | 等 ROADMAP 的 G3 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 160 筆。 |
 | `packages/backend/src/admin/content.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 42, 64, 72：stableJson 移到同步契約、canonicalIp、管理內容審計與退役模型計價修正；需同步契約及資料庫價目／來源回歸成套驗。 | 等 ROADMAP 的 G3, G6 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 20 筆。 |
@@ -195,7 +194,7 @@
 | `packages/backend/src/notify/deliver.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 12：以 host、PID、birth 辨識中斷工作；翻譯綁 revision、投遞放棄改 skipped、採集狀態交易化；Windows 無 processBirth 證據時不回收。 | 等 ROADMAP 的 G2 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 130 筆。 |
 | `packages/backend/src/notify/feishu.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 15, 33, 52：私人告警經 hub 確認接管才消音、分開 privateNotice／privateOwner 狀態與恢復通知；需投遞去重、失敗及恢復測試。 | 等 ROADMAP 的 G2, G3 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 119 筆。 |
 | `packages/backend/src/operations/alerts.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 12, 20, 52, 59, 77, 88, 92：告警先收集 coverage 再濾被大故障涵蓋的 source failures，避免重複告警；需驗混合服務商故障、恢復與未涵蓋來源仍通報。 | 等 ROADMAP 的 G2, G3, G4 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 208 筆。 |
-| `packages/backend/src/operations/backup.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 31, 41, 47：新增模組管理頁唯讀授權、後台 layout、同事實卡片召回；備份排除原始分析事件、測試自建 PG 輔助器僅 Linux，需分邊界驗收。 | 等 ROADMAP 的 G3, G5 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 159 筆。 |
+| `packages/backend/src/operations/backup.ts` | 2026-12-27 已採用上游的備份解壓驗證（`a6573db`）；其餘bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 31, 41, 47：新增模組管理頁唯讀授權、後台 layout、同事實卡片召回；備份排除原始分析事件、測試自建 PG 輔助器僅 Linux，需分邊界驗收。 | 等 ROADMAP 的 G3, G5 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 159 筆。 |
 | `packages/backend/src/operations/baidu-push.ts` | 端點寫死 `http://data.zz.baidu.com/urls`；`reply.remain` 只驗 `typeof === "number"`；請求迴圈無次數與時間上限。 | 啟用時先 `secureEndpoint(config.baiduPushEndpoint)`，非 https 即拒絕；請求與回覆判讀改走 fork 新增的 `operations/baidu-push-guard.ts`（拒絕轉址、`remain` 必須是非負安全整數、單輪最多 50 次請求與 5 分鐘、空批次直接失敗）；持久化的舊 `remain` 同樣驗證，不合法則丟棄並以 1 筆重新探測。 | 負的或小數的 `remain` 會讓下一批為空而無限 POST，token 以明文 HTTP 的 query string 送出（Codex 覆核 F2／F1，2026-11-11；`tests/baidu-push-guard.standalone.test.ts`、`tests/baidu-push.test.ts`）。 | 上游改用 https 端點、驗證 `remain` 並限制單輪請求時刪除此列與 guard 檔；上游只改其一則保留本列，逐項對照。；本輪逐筆裁決 70, 71，延後批次 G9；依對應觸發條件整合，原 fork 防線仍保留。 本批末次變動見第 139 筆。 |
 | `packages/backend/src/operations/feedback.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 73, 91：讀者文案、topic blurb、標籤 displayTag 與 RSS／Agent 說明跨出口更新，包含 industry 自訂分類；須先確認站點文案需求並保留 timelineAt 分岔。 | 等 ROADMAP 的 G9 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 159 筆。 |
 | `packages/backend/src/operations/grouping.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 73：0170–0174 新增報告期號、綜述版本、自動釋放與 feedback surface；報告穩定 section key、UI 與通知共 69 檔，需新舊庫及所有報告出口驗收。 | 等 ROADMAP 的 G9 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 158 筆。 |
@@ -613,3 +612,25 @@
 | `tests/x-fulltext-license.test.ts` | 上游第 153 筆（cd233e7）。 | 保留 fork 實作。 | 資料組尚未整合。 | 保留現有資料結構、排程與預算熔斷。先用有資料的 0127 庫驗證遷移、重入及付費回執。 |
 | `tests/x-original-posts.test.ts` | 上游第 177 筆（e6df5b0）。 | 保留 fork 實作。 | 資料組尚未整合。 | 保留現有資料結構、排程與預算熔斷。先用有資料的 0127 庫驗證遷移、重入及付費回執。 |
 | `tests/x-renames.test.ts` | 上游第 147 筆（2e6c310）。 | 保留 fork 實作。 | 資料組尚未整合。 | 保留現有資料結構、排程與預算熔斷。先用有資料的 0127 庫驗證遷移、重入及付費回執。 |
+| `apps/api/src/http/lifecycle.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 部署組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `apps/api/src/http/server.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 部署組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `apps/api/src/routes/periods.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 部署組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `apps/web/app/components/ui/Toast.tsx` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 介面組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `apps/web/app/lib/scrollbars.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 介面組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `apps/web/app/lib/share.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 介面組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `apps/web/tests/feedback.test.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 介面組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `industry/prompts/content-understanding.md` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 保留 fork 實作。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `industry/prompts/mend-figures.md` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `industry/prompts/understand.md` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 保留 fork 實作。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `industry/selection.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 保留 fork 實作。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `modules/tsconfig.json` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 保留 fork 實作。 | 部署組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `packages/backend/src/editorial/figures.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `packages/backend/src/editorial/wording.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 保留 fork 實作。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `packages/backend/src/events/grouping-state.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `packages/backend/src/events/signal-vocabulary.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `packages/backend/src/media/relocated.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `packages/backend/src/operations/reports.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 保留 fork 實作。 | 部署組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `packages/backend/src/reports/content.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `scripts/eval-clustering-core.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `tests/relocated-image.standalone.test.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `tests/rss-links.standalone.test.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 保留 fork 實作。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |

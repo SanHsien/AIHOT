@@ -1,5 +1,60 @@
 # 上游審查紀錄
 
+## 2026-12-27 巡檢
+
+審查範圍為 `d1b852b..7c87fefb`（37 筆 commit，扣掉合併 37 筆），PR #683～#722、issue #697～#714。整包合併會撞到上百個檔案，因為本 fork 一直停在自己的架構；所以和 12-22 一樣，只挑能獨立套用的修正。分組的理由見下一節的類別表。
+
+隱藏內容掃描（全部新增行）：零寬與雙向字元、40 個以上空白夾內容、`eval`／`new Function`、下載後直接執行，皆 0 筆。命中的 base64 是測試用 1×1 圖片，`child_process` 是備份測試。
+
+|序|SHA|標題|裁決|
+|---|---|---|---|
+| 1 | `b31602d` | 同步引擎 | 不適用（快取檔本 fork 沒有）；心跳回報程序當掉的部分併部署組 |
+| 2 | `8dc3c73` | 同步引擎 | 延後，內容組 |
+| 3 | `a6573db` | 同步引擎 | **採用**：備份上傳前改成真的解開每張表的資料。原本只列目錄，資料壞掉也會過；含上游測試 |
+| 4 | `099a9e4` | 同步引擎 | 延後，內容組（頁面只有選單時不當成文章） |
+| 5 | `7cf9a7c` | 同步引擎 | 延後，內容組 |
+| 6 | `8f24477` | 同步引擎 | 延後，通知組 |
+| 7 | `95cbd9d` | 同步引擎 | 延後，內容組 |
+| 8 | `5cf6b6a` | 同步引擎 | 延後，通知組 |
+| 9 | `5c40098` | 同步引擎 | 延後，介面組 |
+| 10 | `aa94e1d` | 文档：已入选的稿子重新打分怎么算，数字怎么核对 | 延後，文件隨內容組 |
+| 11 | `a15073f` | 同步引擎 | 延後，資料組（預排文章不算缺日期） |
+| 12 | `8008265` | 同步引擎 | 延後，介面組 |
+| 13 | `50d5da0` | build(deps): bump sanitize-html from 2.18.1 to 2.19.0 | **採用**：`sanitize-html` 2.19.0（同時移除 `parse-srcset`）；以 npm 重鎖 |
+| 14 | `f1b7087` | 锁文件与 sanitize-html 的固定版本一致 | **採用**：同上，本 fork 自行重鎖 |
+| 15 | `04a7aa7` | 同步引擎 | 延後，內容組（只改測試） |
+| 16 | `71c3388` | fix(events): make subjectsCompatible bilingual stem matching symmetric | 不適用：歸組簽章檔 `events/signature.ts` 本 fork 沒有 |
+| 17 | `16986d2` | test(events): add subjectsCompatible bilingual stem symmetry regression | 不適用：歸組簽章檔 `events/signature.ts` 本 fork 沒有 |
+| 18 | `6be548e` | fix(events): keep same-named institutes of two countries apart | 不適用：歸組簽章檔 `events/signature.ts` 本 fork 沒有 |
+| 19 | `f2cbf65` | fix(events): read the country in traditional script and other common names too | 不適用：歸組簽章檔 `events/signature.ts` 本 fork 沒有 |
+| 20 | `90b4a15` | fix(events): read a country only from what stands before the shared institution name | 不適用：歸組簽章檔 `events/signature.ts` 本 fork 沒有 |
+| 21 | `3a1e048` | fix(events): read "The UK" and "UK government" as the country too | 不適用：歸組簽章檔 `events/signature.ts` 本 fork 沒有 |
+| 22 | `921f59f` | 同步引擎 | 延後，通知組 |
+| 23 | `5744633` | 同步引擎 | 延後，內容組（歸組重構） |
+| 24 | `704279f` | 同步引擎 | 延後，介面組 |
+| 25 | `5ab210b` | 同步引擎 | 延後，介面組 |
+| 26 | `a4ed63b` | 同步引擎 | 延後，介面組 |
+| 27 | `03f60e9` | 同步引擎 | 延後，工具組（只改測試） |
+| 28 | `8dfcc3a` | 同步引擎 | 延後，通知組 |
+| 29 | `0bd571f` | 同步引擎 | 延後，通知組 |
+| 30 | `9f9827f` | fix: keep quoted attributes out of htmlBlockText | 不適用：本 fork 沒有 `htmlBlockText` |
+| 31 | `ade467c` | fix: keep the words after a bare < in htmlBlockText | 不適用：本 fork 沒有 `htmlBlockText` |
+| 32 | `a9c9b9c` | 按改动作用核实验收，区分纯说明和运行行为 (#717) | 不採用：上游自己的協作說明 |
+| 33 | `1896416` | 同步引擎 | 延後，內容組 |
+| 34 | `798fe36` | 同步引擎 | 延後，部署組 |
+| 35 | `b42969b` | 同步引擎 | 延後，內容組（圖片搬家） |
+| 36 | `af221c7` | 同步引擎 | 延後，內容組（同上） |
+| 37 | `7c87fef` | 同步引擎 | 延後，隨圖片搬家那兩筆 |
+
+### PR 與 issue 裁決
+
+- 已合併的 PR 都對應上表的 commit，不另列。#695（`sanitize-html` 2.18.2）由 #694 取代。
+- #683（對外請求允許 HTTP/2）還開著：延後，等上游合併；改動只有一行，但會改變所有對外連線。
+- #715、#716（只處理某時間點之後的新內容）：上游關閉、未採用，不採用。
+- issue #697、#699、#708 已由上游處理完；#714 上游決定不做。
+
+水位：commit `7c87fef`、PR #722、issue #714。
+
 ## 2026-12-22 巡檢
 
 審查範圍為 `bc57d79..d1b852b`，產品整合底仍為 `7140b6f` 加既有修補。上游只有 main，沒有 tag、release 或開放中的新 PR、issue。原失敗 run 48301991721 偵測到未審變動，保留原檢查與觸發條件。

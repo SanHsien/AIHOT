@@ -4,17 +4,17 @@
   "branches": [
     "main"
   ],
-  "reviewed_through": "d1b852b85114c5ded6ddd472eeba29aeeb84ad56",
-  "reviewed_date": "2026-12-22",
-  "reviewed_pr_through": 682,
-  "reviewed_issue_through": 681,
+  "reviewed_through": "7c87fefbe9b576dad74efbbccf8a69a7207bfd01",
+  "reviewed_date": "2026-12-27",
+  "reviewed_pr_through": 722,
+  "reviewed_issue_through": 714,
   "latest_tag": null,
   "latest_release": null,
   "reviewed_open_prs": {},
   "reviewed_open_issues": [],
   "notes": "2026-12-22：209 筆 commit、270 筆 PR、23 筆 issue 裁決見 docs/UPSTREAM.md。review_batch 保留前輪逐筆記錄。整合底仍是 7140b6f 加 fork 修補，延後條件見 ROADMAP.md。",
   "decision_log": "docs/UPSTREAM.md",
-  "monitored": [],
+  "monitored": [{"item": "pr#683", "head": "9678b0832494", "state": "open"}],
   "review_batch": {
     "from_exclusive": "7140b6f6f5a336fbd5668021c5ada750c7333ff2",
     "through_inclusive": "bc57d793fb4d3e35fbe908d59514664b3539b0e7",
