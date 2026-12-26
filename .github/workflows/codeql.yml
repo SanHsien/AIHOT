@@ -1,8 +1,8 @@
 name: CodeQL
 
 on:
-  # Fork patch (docs/DECISIONS.md 2026-11-23, Actions usage): pushes scan only when JS/TS/Python
-  # sources or this workflow change. Pull requests and the weekly schedule stay unfiltered.
+  # Fork patch (docs/DECISIONS.md 2026-11-23, Actions usage): pushes and pull requests scan only
+  # when JS/TS/Python sources or this workflow change. The weekly schedule always scans.
   push:
     branches: ["main"]
     paths:
@@ -16,6 +16,15 @@ on:
       - ".github/workflows/codeql.yml"
   pull_request:
     branches: ["main"]
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.js"
+      - "**/*.mjs"
+      - "**/*.cjs"
+      - "**/*.py"
+      - ".github/workflows/codeql.yml"
   schedule:
     - cron: "38 2 * * 1"
   workflow_dispatch:

@@ -18,6 +18,15 @@ on:
       - "docs/UPSTREAM.md"
       - "docs/DECISIONS.md"
       - "tools/upstream_baseline.json"
+      # Not read by this workflow; fork-check.yml or the workflow itself covers them.
+      - "tools/check_*.py"
+      - "tests/test_*.py"
+      - ".github/dependabot.yml"
+      - ".github/dependency-deferrals.json"
+      - ".github/workflows/codeql.yml"
+      - ".github/workflows/dependency-freshness.yml"
+      - ".github/workflows/fork-check.yml"
+      - ".github/workflows/upstream-check.yml"
   pull_request:
   workflow_dispatch:
 

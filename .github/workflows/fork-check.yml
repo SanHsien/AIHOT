@@ -43,9 +43,6 @@ jobs:
           node-version: 24
           package-manager-cache: false
 
-      - name: Install dependencies
-        run: npm ci --no-audit --no-fund
-
       - name: Verify environment
         run: python scripts/verify-env.py
 
@@ -62,11 +59,4 @@ jobs:
       - name: Dependency freshness checker tests
         run: python tests/test_dependency_freshness.py
 
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Build web
-        run: npm run build -w @aihot/web
-
-      # Web tests need Playwright browsers and are already run in full by the upstream-held check.yml;
-      # running them here without the browsers hangs until the job timeout.
+      # Install, typecheck, web build and tests run once, in check.yml.

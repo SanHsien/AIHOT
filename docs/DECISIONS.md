@@ -200,3 +200,18 @@
 ## 2026-12-25：`actions/setup-node` 升到 7.2.0，取消延後
 
 原本跟著上游的 `check.yml` 停在 7.0.0。差異只有三行版本釘選，已登記在分岔清單，跟著上游沒有好處，所以改用目前版本。
+
+## 2026-12-26：Actions 再次被停用，去掉重複工作
+
+GitHub 又以用量為由停用本 fork 的 Actions。近 14 天共 57 次執行、約 3 小時，GitHub 沒有公布門檻。
+
+| 項目 | 改法 | 為什麼安全 |
+| --- | --- | --- |
+| `fork-check.yml` | 不再安裝套件、型別檢查、建置網頁 | `check.yml` 在同一次觸發已做一遍；分岔與工具測試只用到 Python |
+| `check.yml` | push 只改維護工具、其測試或其他 workflow／Dependabot 設定時不跑 | 這支流程不讀這些檔；`fork-check.yml` 仍會跑工具測試 |
+| `codeql.yml` | PR 也只在原始碼或該 workflow 改動時跑 | 只升套件的 PR 沒有新的原始碼可掃；每週排程照跑 |
+| `dependabot.yml` | 版本更新改每月、合併成少數 PR；安全更新合併成一個 | 安全更新仍即時開，不等每月 |
+
+`check.yml` 維持 ubuntu：它需要 PostgreSQL 服務容器與 Linux Docker 映像，GitHub 的 Windows 機器不提供。
+
+重新啟用要維護者在 Actions 頁按 Enable。再被停用時，下一步是讓 `check.yml` 的 `docker` 工作只在 Dockerfile、compose 或鎖檔改動時跑。
