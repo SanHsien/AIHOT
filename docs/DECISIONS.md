@@ -215,3 +215,13 @@ GitHub 又以用量為由停用本 fork 的 Actions。近 14 天共 57 次執行
 `check.yml` 維持 ubuntu：它需要 PostgreSQL 服務容器與 Linux Docker 映像，GitHub 的 Windows 機器不提供。
 
 重新啟用要維護者在 Actions 頁按 Enable。再被停用時，下一步是讓 `check.yml` 的 `docker` 工作只在 Dockerfile、compose 或鎖檔改動時跑。
+
+## 2026-12-26：`domutils` 警示修正（取代 2026-12-25 的延後）
+
+`cheerio` 1.2.0 帶進來的整組套件改用新版：`domutils` 4.1.2、`css-select` 7、`css-what` 8.1、`domhandler` 6、`dom-serializer` 3.2、`htmlparser2` 12、`boolbase` 2。先前只換 `domutils` 會壞，是因為 `cheerio-select` 2.1.0 還在呼叫舊版的函式；這次連它一起修。
+
+- 修補內容只有三處：改叫 `_compileUnsafe`、`isTag` 改從 `domhandler` 取、拿掉新版已沒有的 `filters`／`pseudos`／`aliases` 轉出。`cheerio-select`（BSD-2-Clause，Felix Böhm）主線的相依已升到同一組版本，只是還沒發布。
+- 實測：22 種查詢、改寫與輸出，ESM 與 CommonJS 兩種載入方式的結果都和舊版相同。
+- 修補過的套件放在 `vendor/cheerio-select/`，由根目錄 `package.json` 的 `overrides` 指向它；Dockerfile 在安裝套件前先複製這個資料夾。
+- 型別檢查、網站建置與 293 項獨立測試通過。
+- 什麼時候移除：`cheerio` 發布 1.2.0 之後、相依 `domutils` 4.1 以上的版本時，刪掉 `vendor/cheerio-select/` 與這組覆寫。
