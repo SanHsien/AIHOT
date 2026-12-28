@@ -4,10 +4,10 @@
   "branches": [
     "main"
   ],
-  "reviewed_through": "7c87fefbe9b576dad74efbbccf8a69a7207bfd01",
-  "reviewed_date": "2026-12-27",
-  "reviewed_pr_through": 722,
-  "reviewed_issue_through": 714,
+  "reviewed_through": "5b3218a683764db891dfd9e2570fa7e6795b146f",
+  "reviewed_date": "2026-12-29",
+  "reviewed_pr_through": 745,
+  "reviewed_issue_through": 746,
   "latest_tag": null,
   "latest_release": null,
   "reviewed_open_prs": {},

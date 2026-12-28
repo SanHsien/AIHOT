@@ -74,7 +74,6 @@
 | `apps/web/app/features/hot/Sparkline.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 91, 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G9, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 |
 | `apps/web/app/features/item/ArticleBody.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 139 筆。 |
 | `apps/web/app/features/item/MediaGallery.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 73, 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G9, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 139 筆。 |
-| `apps/web/app/features/item/PosterSheet.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 82, 91, 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G4, G9, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 50 筆。 |
 | `apps/web/app/features/item/QuotedPost.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 82, 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G4, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 30 筆。 |
 | `apps/web/app/features/item/ReaderTools.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 82, 84, 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G4, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 30 筆。 |
 | `apps/web/app/features/item/StoryFollowups.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 70, 82, 84, 91, 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G4, G9, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 126 筆。 |
@@ -634,3 +633,21 @@
 | `scripts/eval-clustering-core.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
 | `tests/relocated-image.standalone.test.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
 | `tests/rss-links.standalone.test.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 保留 fork 實作。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
+| `apps/web/app/components/ui/PosterSheet.tsx` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `apps/web/app/components/ui/usePoster.tsx` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `apps/web/app/features/feed/PoolFilters.tsx` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `apps/web/app/features/topics/HistoryReader.tsx` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `apps/web/app/features/topics/identity.ts` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `apps/web/tests/story-share.test.ts` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `industry/pool-fields.ts` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `packages/backend/src/editorial/vocabulary.ts` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 保留 fork 實作。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `packages/backend/src/media/story-timeline.ts` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `packages/backend/src/publication/repair-topic-tags.ts` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `packages/backend/src/publication/representative.ts` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 保留 fork 實作。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `packages/backend/src/publication/search-text.ts` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `packages/backend/src/publication/topic-subjects.ts` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `packages/contracts/src/pool-filters.ts` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `tests/alert-heartbeat.test.ts` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `tests/topic-membership.test.ts` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 保留 fork 實作。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `tests/topic-repair.test.ts` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `tests/topic-subjects.standalone.test.ts` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
