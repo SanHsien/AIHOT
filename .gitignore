@@ -17,3 +17,6 @@ fontsource-noto-sans-sc-*.tgz
 
 # Default output of tools/check_upstream_updates.py
 upstream-review-report.md
+
+# Reports written by the maintenance tools; rerun the tool to get a fresh one.
+/dependency-freshness-report.md
