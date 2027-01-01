@@ -12,7 +12,7 @@
   "latest_release": null,
   "reviewed_open_prs": {},
   "reviewed_open_issues": [],
-  "notes": "2026-12-22：209 筆 commit、270 筆 PR、23 筆 issue 裁決見 docs/UPSTREAM.md。review_batch 保留前輪逐筆記錄。整合底仍是 7140b6f 加 fork 修補，延後條件見 ROADMAP.md。",
+  "notes": "2027-01-01：在既有水位內採納 #558／#559（2f3413b）報別隔離，詳見 docs/UPSTREAM.md。2026-12-22：209 筆 commit、270 筆 PR、23 筆 issue 裁決見 docs/UPSTREAM.md。review_batch 保留前輪逐筆記錄。整合底仍是 7140b6f 加 fork 修補，延後條件見 ROADMAP.md。",
   "decision_log": "docs/UPSTREAM.md",
   "monitored": [{"item": "pr#683", "head": "9678b0832494", "state": "open"}],
   "review_batch": {

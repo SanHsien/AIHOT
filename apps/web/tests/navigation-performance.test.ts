@@ -61,8 +61,13 @@ const api=fakeApi((url,res,req)=>{
   if(p==='/api/site/items/reader-fixture')return {...detail,id:'reader-fixture',title:'阅读增强检查',body:{...detail.body,zh:readerBody}};
   if(p==='/api/site/items/reader-fixture/original')return {...detail,id:'reader-fixture',title:'阅读增强检查',body:{...detail.body,zh:null,original:'<p>Original reader text</p>'},bodyLanguage:'original'};
   if(p.startsWith('/api/site/items/long-'))return {...detail,id:p.split('/').at(-1),title:'长列表详情'};
+  if(p==='/api/site/reports/daily/months/2026-09')return {items:[{key:'2026-09-30',issueNumber:2,title:'September daily issue'}]};
   const kind=p.match(/^\/api\/site\/reports\/(daily|weekly|monthly)\/latest-page$/)?.[1] as 'daily'|'weekly'|'monthly'|undefined;
-  if(kind){const r=report(kind);return {report:r,index:[{key:r.key,issueNumber:1,title:r.title,count:0}]};}
+  if(kind){
+    const r=report(kind);
+    const issue={key:r.key,issueNumber:1,title:r.title,count:0};
+    return {report:r,index:kind==='daily'?[issue,{key:'2026-09-30',issueNumber:2}]:[issue]};
+  }
 });
 
 before(async()=>{
@@ -306,5 +311,22 @@ test('deep reading returns to its anchor, including folded dates',async()=>{
     });
     assert.deepEqual(backState,{pathname:'/',search:'?tag=long-reading',matches:['root','routes/home'],cards:120});
     assert.equal(pageErrors.some(message=>message.includes('View transition update callback timed out')),false);
+  }finally{await context.close();}
+});
+
+// September 30 and 2026-W40 share an archive month. Await the lazy title before changing kinds.
+test('the weekly archive state is independent of an expanded daily month',async()=>{
+  const context=await chrome.newContext({viewport:{width:1280,height:800}});
+  const page=await context.newPage();
+  try{
+    await visit(page,origin+'/daily');
+    const days=page.getByRole('navigation',{name:'日报历史'});
+    await days.locator('summary').filter({hasText:'2026 年 9 月'}).click();
+    await expect(days.getByText('September daily issue',{exact:true})).toBeVisible();
+    await page.getByRole('link',{name:'周报',exact:true}).click();
+    await expect(page.locator('#report-start')).toContainText('周报');
+    const weeks=page.getByRole('navigation',{name:'周报历史'});
+    await expect(weeks.locator('a[href="/weekly/2026-W40"]')).toBeVisible();
+    await expect(weeks.getByText('September daily issue',{exact:true})).toHaveCount(0);
   }finally{await context.close();}
 });
