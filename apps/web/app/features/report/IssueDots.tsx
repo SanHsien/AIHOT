@@ -3,11 +3,12 @@
 // teal dot in a ring, the rest are faint. Hover names the day and its issue; a click opens it. Drawn
 // on a canvas in the same dot language as the nameplate; the archive column is the accessible way
 // to the same issues.
-import { useEffect, useMemo, useRef } from "react";
+import { useContext, useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "react-router";
 import type { ReportNavigationEntry, ReportKind } from "@aihot/contracts/site";
 import { watchAppearance } from "../../lib/local-state";
 import { reducedMotion } from "../../lib/motion";
+import { ReportTime } from "./ReportLayout";
 import { KIND_PATH, periodGrid } from "./format";
 
 const ROW = 20;
@@ -16,7 +17,8 @@ const INTRO_MS = 700;
 const easeOutBack = (p: number) => 1 + 2.2 * (p - 1) ** 3 + 1.2 * (p - 1) ** 2;
 
 export function IssueDots({ kind, reportKey, issueNumber, index, className = "" }: { kind: ReportKind; reportKey: string; issueNumber: number; index: ReportNavigationEntry[]; className?: string }) {
-  const grid = useMemo(() => periodGrid(kind, reportKey, index, issueNumber), [kind, reportKey, index, issueNumber]);
+  const now = useContext(ReportTime);
+  const grid = useMemo(() => periodGrid(kind, reportKey, index, issueNumber, now), [kind, reportKey, index, issueNumber, now]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const navigate = useNavigate();
   const rows = Math.ceil(grid.cells.length / grid.columns);

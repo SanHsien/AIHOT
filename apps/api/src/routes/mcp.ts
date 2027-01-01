@@ -280,6 +280,8 @@ function allowedOrigin(origin: string | undefined): boolean {
 
 // Browser clients on the site or on a local development address (the MCP inspector): a 204 preflight,
 // and the protocol headers and the site's usage-policy headers readable on responses.
+// A preflight can permit reading a 405 response without making the method available.
+const ALLOW_METHODS = "POST, OPTIONS";
 const CORS_METHODS = "POST, GET, DELETE, OPTIONS";
 const CORS_HEADERS = "Content-Type, Accept, MCP-Protocol-Version, MCP-Session-Id, Last-Event-ID, MCP-Method, MCP-Name";
 const CORS_EXPOSE = ["MCP-Protocol-Version", "MCP-Session-Id", "Link", ...Object.keys(POLICY.terms.headers ?? {})].join(", ");
@@ -299,6 +301,7 @@ function respond(reply: FastifyReply, res: Response) {
     reply.header(key, value);
   });
   reply.header("Cache-Control", "no-store");
+  if (res.status === 405) reply.header("Allow", ALLOW_METHODS);
   if (!res.body) return reply.send();
   // Streamed as it comes: an SSE answer reaches the client unbuffered by any proxy in between.
   if (res.headers.get("content-type")?.startsWith("text/event-stream")) reply.header("X-Accel-Buffering", "no");
@@ -323,7 +326,9 @@ export function registerMcp(app: FastifyInstance) {
     if (req.method === "POST" && Array.isArray(req.body)) {
       return reply.code(400).type("application/json").send({ jsonrpc: "2.0", error: { code: -32600, message: "Batch requests are not supported" }, id: null });
     }
-    for (const m of serverModules()) m.on?.exitServed?.("mcp", req);
+    if (req.method === "POST") {
+      for (const m of serverModules()) m.on?.exitServed?.("mcp", req);
+    }
     // Nothing is ever pushed, so there is nothing to listen for: subscriptions/listen gets the answer
     // the protocol (and the SDK, for every other one) gives a method the server does not implement.
     const message = req.method === "POST" && req.body && typeof req.body === "object" ? req.body as { id?: unknown; method?: unknown } : null;
@@ -365,12 +370,12 @@ export function registerMcp(app: FastifyInstance) {
     reply.header("Cache-Control", "no-store");
     if (!allowedOrigin(req.headers.origin)) return reply.code(403).type("application/json").send({ error: "origin_not_allowed" });
     corsHeaders(reply, req.headers.origin);
-    return reply.code(204).header("Access-Control-Allow-Methods", CORS_METHODS).header("Access-Control-Allow-Headers", CORS_HEADERS).header("Access-Control-Max-Age", "600").header("Allow", CORS_METHODS).send();
+    return reply.code(204).header("Access-Control-Allow-Methods", CORS_METHODS).header("Access-Control-Allow-Headers", CORS_HEADERS).header("Access-Control-Max-Age", "600").header("Allow", ALLOW_METHODS).send();
   });
   app.route({
     method: ["PUT", "PATCH"],
     url: "/api/mcp",
     handler: async (_req, reply) =>
-      reply.code(405).header("Allow", CORS_METHODS).header("Cache-Control", "no-store").type("application/json").send({ jsonrpc: "2.0", error: { code: -32000, message: "Method not allowed" }, id: null }),
+      reply.code(405).header("Allow", ALLOW_METHODS).header("Cache-Control", "no-store").type("application/json").send({ jsonrpc: "2.0", error: { code: -32000, message: "Method not allowed" }, id: null }),
   });
 }

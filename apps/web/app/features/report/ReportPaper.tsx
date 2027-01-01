@@ -20,6 +20,7 @@ import { SourceAvatar } from "../../components/ui/SourceAvatar";
 import { Halftone } from "./Halftone";
 import { Nameplate } from "./Nameplate";
 import { IssueDots } from "./IssueDots";
+import { ReportTime } from "./ReportLayout";
 import { Picture } from "../../components/ui/Picture";
 import { monthDay } from "../../lib/format.ts";
 import { EDITION, MOTTO, dateLine, dateMark, headline, metricItems, neighbourLabel, reportPath, shortDay } from "./format";
@@ -136,12 +137,13 @@ function Related({ items, className = "" }: { items: ReportCitation[]; className
 
 /** How many more sources reported the entry's event, and whether an earlier daily covered it. */
 function Coverage({ c }: { c: ReportCitation }) {
+  const now = useContext(ReportTime);
   return (
     <>
       {!!c.otherSources && (c.storyId
         ? <IntentLink viewTransition to={`/story/${c.storyId}`} className="shrink-0 text-ink-4 transition-colors hover:text-accent">另外 {c.otherSources} 家也报道了</IntentLink>
         : <span className="shrink-0 text-ink-4">另外 {c.otherSources} 家也报道了</span>)}
-      {c.followUp && <Badge title={`${monthDay(c.followUp)}的日报报道过这件事，这里是新进展`}>跟进</Badge>}
+      {c.followUp && <Badge title={`${monthDay(c.followUp, now)}的日报报道过这件事，这里是新进展`}>跟进</Badge>}
     </>
   );
 }
@@ -423,6 +425,7 @@ const COLUMNS = "@[760px]:columns-2 @[760px]:gap-x-12 @[760px]:[column-rule:1px_
 
 /** Issues change through these links, never by a sideways swipe: on iOS that would fight the edge swipe back. */
 function Neighbours({ report, index }: { report: ReportDetail; index: ReportNavigationEntry[] }) {
+  const now = useContext(ReportTime);
   const titleOf = (key: string) => index.find((e) => e.key === key)?.title ?? `${withSubject(REPORT_NAMES[report.kind])} · ${key}`;
   const cell = "group flex min-w-0 flex-col py-6";
   const title = "mt-2.5 line-clamp-2 text-[16px] font-bold leading-[1.5] text-ink transition-colors group-hover:text-accent @[880px]:text-[18px]";
@@ -431,7 +434,7 @@ function Neighbours({ report, index }: { report: ReportDetail; index: ReportNavi
       {report.prev ? (
         <Link to={reportPath(report.kind, report.prev)} className={`${cell} pr-5 @[880px]:pr-10`}>
           <span className="inline-flex items-center gap-1 text-[12px] text-ink-4">
-            <IconArrowLeft size={13} /> {neighbourLabel(report.kind, report.prev, "prev")}
+            <IconArrowLeft size={13} /> {neighbourLabel(report.kind, report.prev, "prev", now)}
           </span>
           <span className={title}>{titleOf(report.prev)}</span>
         </Link>
@@ -441,7 +444,7 @@ function Neighbours({ report, index }: { report: ReportDetail; index: ReportNavi
       {report.next ? (
         <Link to={reportPath(report.kind, report.next)} className={`${cell} items-end border-l border-line pl-5 text-right @[880px]:pl-10`}>
           <span className="inline-flex items-center gap-1 text-[12px] text-ink-4">
-            {neighbourLabel(report.kind, report.next, "next")} <IconArrowRight size={13} />
+            {neighbourLabel(report.kind, report.next, "next", now)} <IconArrowRight size={13} />
           </span>
           <span className={title}>{titleOf(report.next)}</span>
         </Link>
@@ -485,6 +488,7 @@ export function reportOutline(report: ReportDetail): OutlineEntry[] {
 }
 
 export function ReportPaper({ report, index }: { report: ReportDetail; index: ReportNavigationEntry[] }) {
+  const now = useContext(ReportTime);
   const daily = report.kind === "daily";
   const leadStory = leadStoryOf(report);
   const pages = pagesOf(report, leadStory);
@@ -544,7 +548,7 @@ export function ReportPaper({ report, index }: { report: ReportDetail; index: Re
                     <span className="text-ink">{f.title}</span>
                   )}
                   {f.available && <span className="ml-2 text-[12px] text-ink-4">{f.sourceName}</span>}
-                  {f.available && f.followUp && <Badge className="ml-2 align-[1px]" title={`${monthDay(f.followUp)}的日报报道过这件事，这里是新进展`}>跟进</Badge>}
+                  {f.available && f.followUp && <Badge className="ml-2 align-[1px]" title={`${monthDay(f.followUp, now)}的日报报道过这件事，这里是新进展`}>跟进</Badge>}
                 </span>
               </li>
             ))}

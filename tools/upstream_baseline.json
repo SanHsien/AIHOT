@@ -4,17 +4,17 @@
   "branches": [
     "main"
   ],
-  "reviewed_through": "5b3218a683764db891dfd9e2570fa7e6795b146f",
-  "reviewed_date": "2026-12-29",
-  "reviewed_pr_through": 745,
-  "reviewed_issue_through": 746,
+  "reviewed_through": "04e738b799e7064f8acfeba3d853a79db6df4296",
+  "reviewed_date": "2027-01-01",
+  "reviewed_pr_through": 767,
+  "reviewed_issue_through": 766,
   "latest_tag": null,
   "latest_release": null,
   "reviewed_open_prs": {},
   "reviewed_open_issues": [],
-  "notes": "2027-01-01：在既有水位內採納 #558／#559（2f3413b）報別隔離，詳見 docs/UPSTREAM.md。2026-12-22：209 筆 commit、270 筆 PR、23 筆 issue 裁決見 docs/UPSTREAM.md。review_batch 保留前輪逐筆記錄。整合底仍是 7140b6f 加 fork 修補，延後條件見 ROADMAP.md。",
+  "notes": "2027-01-01：20 筆提交與 PR、Issue #766 及追蹤的 #683 已複核。採納 #763 與 #767 的適用部分。2027-01-01：在既有水位內採納 #558／#559（2f3413b）報別隔離，詳見 docs/UPSTREAM.md。2026-12-22：209 筆 commit、270 筆 PR、23 筆 issue 裁決見 docs/UPSTREAM.md。review_batch 保留前輪逐筆記錄。整合底仍是 7140b6f 加 fork 修補，延後條件見 ROADMAP.md。",
   "decision_log": "docs/UPSTREAM.md",
-  "monitored": [{"item": "pr#683", "head": "9678b0832494", "state": "open"}],
+  "monitored": [{"item": "pr#683", "head": "9678b0832494", "state": "closed"}],
   "review_batch": {
     "from_exclusive": "7140b6f6f5a336fbd5668021c5ada750c7333ff2",
     "through_inclusive": "bc57d793fb4d3e35fbe908d59514664b3539b0e7",

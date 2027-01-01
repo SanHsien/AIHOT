@@ -2,6 +2,8 @@
 
 本檔只登記本 fork 對**上游持有檔案**的修改。Fork 新增檔案（例如 `FORK.md`、`docs/UPSTREAM.md`、`tools/`）不算逐檔分岔，清單見 [`FORK.md`](../FORK.md)。`README.en.md` 在目前上游水位已存在，因此也登記。
 
+2027-01-01：審至 `04e738b`，分岔 653 檔。新增 17 列，移除上游已刪除的 `usePoster.tsx` 登記。PR 編號對應[本次裁決](UPSTREAM.md)。
+
 ## 維護契約
 
 修改任何上游持有檔案，必須在表內加一列。[`tools/check_divergence.py`](../tools/check_divergence.py) 會比對 `tools/upstream_baseline.json` 的 `reviewed_through` 與目前工作樹；實際變更與登記不一致即失敗。
@@ -28,7 +30,7 @@
 | `apps/api/src/routes/admin-auth.ts` | 嘗試表超過 5000 筆時 `attempts.clear()`。 | 只清各 IP 的筆數，保留全站 `all` 計數。 | `trustProxy: true` 下 `X-Forwarded-For` 可偽造：用 5000 個不同位址各送一次，就把全站「50 次／15 分鐘」上限一起清掉，與註解「位址偽造時全站上限仍成立」相反（判讀 CodeQL #42／#43 時發現；`tests/fork-security-fixes.standalone.test.ts`）。 | 上游修剪表格時保留全站計數，就刪除此列。；本輪逐筆裁決 33, 47，延後批次 G3；依對應觸發條件整合，原 fork 防線仍保留。 本批末次變動見第 160 筆。 |
 | `apps/api/src/routes/agent.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 73：0170–0174 新增報告期號、綜述版本、自動釋放與 feedback surface；報告穩定 section key、UI 與通知共 69 檔，需新舊庫及所有報告出口驗收。 | 等 ROADMAP 的 G9 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 50 筆。 |
 | `apps/api/src/routes/feedback.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 91：讀者文案、topic blurb、標籤 displayTag 與 RSS／Agent 說明跨出口更新，包含 industry 自訂分類；須先確認站點文案需求並保留 timelineAt 分岔。 | 等 ROADMAP 的 G9 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 |
-| `apps/api/src/routes/mcp.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 73, 91：讀者文案、topic blurb、標籤 displayTag 與 RSS／Agent 說明跨出口更新，包含 industry 自訂分類；須先確認站點文案需求並保留 timelineAt 分岔。 | 等 ROADMAP 的 G9 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 155 筆。 |
+| `apps/api/src/routes/mcp.ts` | bc57d79 已含本批更新。 | 保留本版架構。採用 #763 的 Allow 與計數修正，保留既有主機、來源及 SDK 驗證。 | 逐筆裁決 73, 91：讀者文案、topic blurb、標籤 displayTag 與 RSS／Agent 說明跨出口更新，包含 industry 自訂分類；須先確認站點文案需求並保留 timelineAt 分岔。 | 等 ROADMAP 的 G9 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 155 筆。 |
 | `apps/api/src/routes/og.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 73, 91：讀者文案、topic blurb、標籤 displayTag 與 RSS／Agent 說明跨出口更新，包含 industry 自訂分類；須先確認站點文案需求並保留 timelineAt 分岔。 | 等 ROADMAP 的 G9 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 155 筆。 |
 | `apps/api/src/routes/static.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 59：移除 motion、改 Presence 動畫，抽靜態 ETag 比對、啟用 noUnusedLocals 並刪過期插口；要連鎖檔與全站動畫一起驗。 | 等 ROADMAP 的 G4 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 141 筆。 |
 | `apps/web/app/app.css` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 82, 84：43 檔字級改用共用設計尺度，不能只改少數 class 造成視覺不一致；待完整前端版型比較。 | 等 ROADMAP 的 G4 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 120 筆。 |
@@ -79,12 +81,12 @@
 | `apps/web/app/features/item/StoryFollowups.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 70, 82, 84, 91, 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G4, G9, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 126 筆。 |
 | `apps/web/app/features/item/highlight.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 |
 | `apps/web/app/features/report/Halftone.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 11：SignalRiver 與 Halftone 共用 seededRandom，屬前端繪圖去重，沒有獨立產品缺陷需要本輪移植。 | 等 ROADMAP 的 G4 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 162 筆。 |
-| `apps/web/app/features/report/IssueDots.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 82, 84, 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G4, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 162 筆。 |
+| `apps/web/app/features/report/IssueDots.tsx` | bc57d79 已含本批更新。 | 保留本版架構。適配 #767。報表以載入時的站點日期顯示前後期、跟進標籤與月曆圓點。 | 逐筆裁決 82, 84, 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G4, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 162 筆。 |
 | `apps/web/app/features/report/Nameplate.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 |
-| `apps/web/app/features/report/ReportLayout.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 82, 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G4, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 50 筆。 |
+| `apps/web/app/features/report/ReportLayout.tsx` | bc57d79 已含本批更新。 | 保留本版架構。適配 #767。報表以載入時的站點日期顯示前後期、跟進標籤與月曆圓點。 | 逐筆裁決 82, 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G4, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 50 筆。 |
 | `apps/web/app/features/report/ReportNav.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 82, 84, 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G4, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 50 筆。 |
-| `apps/web/app/features/report/ReportPaper.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 28, 73, 82, 84, 102, 103：修英文版側欄／TabBar、分欄與 sectionLabelIn 優先穩定 key；沒有 59c3d52 的雙語介面不可單獨套用。 | 等 ROADMAP 的 G4, G9, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 204 筆。 |
-| `apps/web/app/features/report/format.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 162 筆。 |
+| `apps/web/app/features/report/ReportPaper.tsx` | bc57d79 已含本批更新。 | 保留本版架構。適配 #767。報表以載入時的站點日期顯示前後期、跟進標籤與月曆圓點。 | 逐筆裁決 28, 73, 82, 84, 102, 103：修英文版側欄／TabBar、分欄與 sectionLabelIn 優先穩定 key；沒有 59c3d52 的雙語介面不可單獨套用。 | 等 ROADMAP 的 G4, G9, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 204 筆。 |
+| `apps/web/app/features/report/format.ts` | bc57d79 已含本批更新。 | 保留本版架構。適配 #767。報表以載入時的站點日期顯示前後期、跟進標籤與月曆圓點。 | 逐筆裁決 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 162 筆。 |
 | `apps/web/app/features/search/SearchOverlay.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 82, 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G4, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 206 筆。 |
 | `apps/web/app/features/story/HeatChart.tsx` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 82, 84, 91, 102：104 檔加 /en 文案、連結、SEO、industry English 與 taxonomy 語言契約；需英文內容需求確認、導覽及全出口語言測試，保留 fork 導覽補丁。 | 等 ROADMAP 的 G4, G9, G10 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 50 筆。 |
 | `apps/web/app/lib/admin.server.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 33, 47, 48：抽 adminPageAccess、後台導覽微調、統一北京日期及 avatar 尺寸；跨前後端並依附模組後台，隨同批驗收。 | 等 ROADMAP 的 G3 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 160 筆。 |
@@ -124,7 +126,7 @@
 | `apps/web/tests/cache.test.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 33, 38, 47, 83, 89：繼續刪除字級／斷言 debt 及改 cache、private route 測試，應與新架構規則和前端版型一起驗。 | 等 ROADMAP 的 G3, G8 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 163 筆。 |
 | `apps/web/tests/gray-loader.test.ts` | bc57d79 新增此檔。 | 尚未加入此新增檔案（延後），不是已整合後刪除。 | 逐筆裁決 33：移除飛書登入、改密碼唯一登入並擴充 previewPrincipal；會改授權與舊會話語義，不能與刪欄遷移拆開部署。 | 等 ROADMAP 的 G3 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 160 筆。 |
 | `apps/web/tests/local-state.test.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 60：整併多個產品測試到既有功能檔，新增本機字型備份行為案例；搬移前須先完成相關產品更新並核對測試數與行為覆蓋。 | 等 ROADMAP 的 G8 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 188 筆。 |
-| `apps/web/tests/navigation-performance.test.ts` | 深讀返回只驗證 cards、anchor 與日期折疊。 | 加驗 router 已回 home，並拒絕 WebKit view-transition callback timeout。折疊與展開按鈕的完整名稱依測試資料與站點時區換算，涵蓋跨年顯示年份。另以本版 API 驗證展開日報往期後切到週報不沿用標題。 | 鎖定 URL/router 與 DOM 分岔的回歸。 | 上游涵蓋等價 router/DOM 與 pageerror 回歸時刪除此列。；本輪逐筆裁決 83, 85，延後批次 G8；依對應觸發條件整合，原 fork 防線仍保留。 本批末次變動見第 206 筆。 |
+| `apps/web/tests/navigation-performance.test.ts` | 深讀返回只驗證 cards、anchor 與日期折疊。 | 加驗 router 已回 home，並拒絕 WebKit view-transition callback timeout。折疊與展開按鈕的完整名稱依測試資料與站點時區換算，涵蓋跨年顯示年份。另以本版 API 驗證展開日報往期後切到週報不沿用標題。補驗伺服器與瀏覽器跨年時的前一期標籤。 | 鎖定 URL/router 與 DOM 分岔的回歸。 | 上游涵蓋等價 router/DOM 與 pageerror 回歸時刪除此列。；本輪逐筆裁決 83, 85，延後批次 G8；依對應觸發條件整合，原 fork 防線仍保留。 本批末次變動見第 206 筆。 |
 | `apps/web/vite.config.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 59：移除 motion、改 Presence 動畫，抽靜態 ETag 比對、啟用 noUnusedLocals 並刪過期插口；要連鎖檔與全站動畫一起驗。 | 等 ROADMAP 的 G4 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 185 筆。 |
 | `apps/worker/src/main.ts` | bc57d79 已含本批更新。 | 維持既有 fork 版本，未整合此批差異。 | 逐筆裁決 12：以 host、PID、birth 辨識中斷工作；翻譯綁 revision、投遞放棄改 skipped、採集狀態交易化；Windows 無 processBirth 證據時不回收。 | 等 ROADMAP 的 G2 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 本批末次變動見第 158 筆。 |
 | `database/migrations/0140_embeddings_text_hash_idx.sql` | bc57d79 新增此檔。 | 尚未加入此新增檔案（延後），不是已整合後刪除。 | 逐筆裁決 32：向量以 text_hash 共用、回執移除已另存的 data，新增並行索引 0140；需驗冷啟動、尺寸切換與同時購買只付一次。 | 等 ROADMAP 的 G2 觸發條件成立，再以 7140b6f 為整合底核對此檔全部相依；測試通過且與上游等效才刪列。 |
@@ -393,7 +395,7 @@
 | `apps/web/tests/motion.test.ts` | 上游第 186 筆（5451b31）。 | 未引入。 | 介面組尚未整合。 | 保留現行單語路由、鍵盤及離線導覽。整合雙語或新版頁面前先驗證 SSR、水合、手機及返回導覽。 |
 | `apps/web/tests/page-width.test.ts` | 上游第 205 筆（d92458f）。 | 保留 fork 實作。 | 介面組尚未整合。 | 保留現行單語路由、鍵盤及離線導覽。整合雙語或新版頁面前先驗證 SSR、水合、手機及返回導覽。 |
 | `apps/web/tests/report-discovery.test.ts` | 上游第 18 筆（1dc5340）。 | 保留 fork 實作。 | 介面組尚未整合。 | 保留現行單語路由、鍵盤及離線導覽。整合雙語或新版頁面前先驗證 SSR、水合、手機及返回導覽。 |
-| `apps/web/tests/report-ordinals.test.ts` | 上游第 162 筆（5f929f3）。 | 保留 fork 實作。 | 介面組尚未整合。 | 保留現行單語路由、鍵盤及離線導覽。整合雙語或新版頁面前先驗證 SSR、水合、手機及返回導覽。 |
+| `apps/web/tests/report-ordinals.test.ts` | 上游第 162 筆（5f929f3）。 | 保留 fork 實作。另驗日報月曆圓點的跨年標籤。 | 介面組尚未整合。 | 保留現行單語路由、鍵盤及離線導覽。整合雙語或新版頁面前先驗證 SSR、水合、手機及返回導覽。 |
 | `apps/web/tests/restore.test.ts` | 上游第 190 筆（401fe63）。 | 未引入。 | 資料組尚未整合。 | 保留現有資料結構、排程與預算熔斷。先用有資料的 0127 庫驗證遷移、重入及付費回執。 |
 | `apps/web/tests/ssr-cache.test.ts` | 上游第 163 筆（ff55989）。 | 未引入。 | 部署組尚未整合。 | 沿用分離的 Web/API、管理後台與既有代理。先在隔離環境驗證部署拓撲、信任邊界及回復流程。 |
 | `apps/web/tests/timeline-developments.test.ts` | 上游第 128 筆（4e185fb）。 | 未引入。 | 介面組尚未整合。 | 保留現行單語路由、鍵盤及離線導覽。整合雙語或新版頁面前先驗證 SSR、水合、手機及返回導覽。 |
@@ -572,7 +574,7 @@
 | `tests/image-url.standalone.test.ts` | 上游第 175 筆（7cfd17b）。 | 保留 fork 實作。 | 內容組尚未整合。 | 採集、時間、正文及清洗規則會改變入選內容。等有同一批公開信源快照可作前後比對再移植。 |
 | `tests/import-graph.ts` | 上游第 99 筆（536bc75）。 | 未引入。 | 工具組尚未整合。 | 保留 fork 檢查、鎖檔與現有測試。更新工具鏈時先比對 Node 24、Windows 與 CI 覆蓋率。 |
 | `tests/malformed-public-paths.standalone.test.ts` | 上游第 9 筆（64dea9a）。 | 保留 fork 實作。 | 介面組尚未整合。 | 保留現行單語路由、鍵盤及離線導覽。整合雙語或新版頁面前先驗證 SSR、水合、手機及返回導覽。 |
-| `tests/mcp.standalone.test.ts` | 上游第 155 筆（8a8a5a6）。 | 保留 fork 實作。 | 部署組尚未整合。 | 沿用分離的 Web/API、管理後台與既有代理。先在隔離環境驗證部署拓撲、信任邊界及回復流程。 |
+| `tests/mcp.standalone.test.ts` | 上游第 155 筆（8a8a5a6）。 | 保留 fork 實作。以本版 Fastify 驗證六種方法與 CORS。 | 部署組尚未整合。 | 沿用分離的 Web/API、管理後台與既有代理。先在隔離環境驗證部署拓撲、信任邊界及回復流程。 |
 | `tests/mentions.standalone.test.ts` | 上游第 24 筆（3e5c210）。 | 保留 fork 實作。 | 介面組尚未整合。 | 保留現行單語路由、鍵盤及離線導覽。整合雙語或新版頁面前先驗證 SSR、水合、手機及返回導覽。 |
 | `tests/migration-check.standalone.test.ts` | 上游第 170 筆（29d2a6c）。 | 保留 fork 實作。 | 資料組尚未整合。 | 保留現有資料結構、排程與預算熔斷。先用有資料的 0127 庫驗證遷移、重入及付費回執。 |
 | `tests/migration-safety.standalone.test.ts` | 上游第 170 筆（29d2a6c）。 | 保留 fork 實作。 | 資料組尚未整合。 | 保留現有資料結構、排程與預算熔斷。先用有資料的 0127 庫驗證遷移、重入及付費回執。 |
@@ -634,7 +636,23 @@
 | `tests/relocated-image.standalone.test.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 未引入。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
 | `tests/rss-links.standalone.test.ts` | 2026-12-27 巡檢（`d1b852b..7c87fef`）有更新。 | 保留 fork 實作。 | 內容組尚未整合。 | 見 `UPSTREAM.md` 2026-12-27 逐筆裁決；該組整合時一併處理。 |
 | `apps/web/app/components/ui/PosterSheet.tsx` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
-| `apps/web/app/components/ui/usePoster.tsx` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
+| `apps/web/app/components/ui/ShareButton.tsx` | 上游 #751、#752。 | 未引入。 | 新版分享與海報流程依賴尚未整合的排版、字型及文字模組。 | 依 G4 一併驗桌面、手機、長標題與複製替代流程。 |
+| `apps/web/app/features/hot/curve.ts` | 上游 #752、#754、#757、#758、#760。 | 保留本版熱度曲線。 | 新排名與曲線需共用相同取樣間隔及快取期限。 | 待熱度資料組與介面共同驗收。 |
+| `apps/web/app/features/hot/poster.ts` | 上游 #751、#752、#756。 | 未引入。 | 新版分享與海報流程依賴尚未整合的排版、字型及文字模組。 | 依 G4 一併驗桌面、手機、長標題與複製替代流程。 |
+| `apps/web/app/features/hot/ranking.ts` | 上游 #750、#752。 | 未引入。 | 新排名與曲線需共用相同取樣間隔及快取期限。 | 待熱度資料組與介面共同驗收。 |
+| `apps/web/app/features/report/ReportShare.tsx` | 上游 #751。 | 未引入。 | 新版分享與海報流程依賴尚未整合的排版、字型及文字模組。 | 依 G4 一併驗桌面、手機、長標題與複製替代流程。 |
+| `apps/web/app/features/report/poster.ts` | 上游 #751、#752。 | 未引入。 | 新版分享與海報流程依賴尚未整合的排版、字型及文字模組。 | 依 G4 一併驗桌面、手機、長標題與複製替代流程。 |
+| `apps/web/app/features/topics/poster.ts` | 上游 #751、#752、#753、#756。 | 未引入。 | 新版分享與海報流程依賴尚未整合的排版、字型及文字模組。 | 依 G4 一併驗桌面、手機、長標題與複製替代流程。 |
+| `apps/web/app/lib/poster-copy.ts` | 上游 #752。 | 未引入。 | 新版分享與海報流程依賴尚未整合的排版、字型及文字模組。 | 依 G4 一併驗桌面、手機、長標題與複製替代流程。 |
+| `apps/web/app/lib/poster.ts` | 上游 #751、#752。 | 未引入。 | 新版分享與海報流程依賴尚未整合的排版、字型及文字模組。 | 依 G4 一併驗桌面、手機、長標題與複製替代流程。 |
+| `apps/web/tests/edition-share.test.ts` | 上游 #751、#752、#753、#756。 | 未引入。 | 新版分享與海報流程依賴尚未整合的排版、字型及文字模組。 | 依 G4 一併驗桌面、手機、長標題與複製替代流程。 |
+| `database/migrations/0311_story_heat_samples.sql` | 上游 #754。 | 未引入。 | 新熱度取樣表、索引與觀測標記需一併遷移。 | 以隔離資料庫核對歷史回填、索引與缺值後再整合。 |
+| `database/migrations/0312_story_heat_samples_time_idx.sql` | 上游 #754。 | 未引入。 | 新熱度取樣表、索引與觀測標記需一併遷移。 | 以隔離資料庫核對歷史回填、索引與缺值後再整合。 |
+| `database/migrations/0313_story_heat_samples_reconstructed.sql` | 上游 #757。 | 未引入。 | 新熱度取樣表、索引與觀測標記需一併遷移。 | 以隔離資料庫核對歷史回填、索引與缺值後再整合。 |
+| `database/migrations/0314_story_heat_samples_observed_idx.sql` | 上游 #757。 | 未引入。 | 新熱度取樣表、索引與觀測標記需一併遷移。 | 以隔離資料庫核對歷史回填、索引與缺值後再整合。 |
+| `packages/backend/src/media/poster-type.ts` | 上游 #752。 | 未引入。 | 新版分享與海報流程依賴尚未整合的排版、字型及文字模組。 | 依 G4 一併驗桌面、手機、長標題與複製替代流程。 |
+| `packages/contracts/src/poster-text.ts` | 上游 #752。 | 未引入。 | 新版分享與海報流程依賴尚未整合的排版、字型及文字模組。 | 依 G4 一併驗桌面、手機、長標題與複製替代流程。 |
+| `tests/poster-text.standalone.test.ts` | 上游 #752。 | 未引入。 | 新版分享與海報流程依賴尚未整合的排版、字型及文字模組。 | 依 G4 一併驗桌面、手機、長標題與複製替代流程。 |
 | `apps/web/app/features/feed/PoolFilters.tsx` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
 | `apps/web/app/features/topics/HistoryReader.tsx` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |
 | `apps/web/app/features/topics/identity.ts` | 2026-12-29 巡檢（`7c87fef..5b3218a`）有更新。 | 未引入。 | 該組尚未整合。 | 見 `UPSTREAM.md` 2026-12-29 逐筆裁決；該組整合時一併處理。 |

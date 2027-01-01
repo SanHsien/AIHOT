@@ -172,7 +172,7 @@ export interface PeriodCell {
  * an issue that exists, or none. This issue's own number (`current`) labels it, also when it is older
  * than the navigation.
  */
-export function periodGrid(kind: ReportKind, key: string, index: ReportNavigationEntry[], current: number): { title: string; note: string; columns: number; heads: string[] | null; cells: PeriodCell[] } {
+export function periodGrid(kind: ReportKind, key: string, index: ReportNavigationEntry[], current: number, now: number = Date.now()): { title: string; note: string; columns: number; heads: string[] | null; cells: PeriodCell[] } {
   const exists = new Set(index.map((e) => e.key));
   const cell = (k: string, name: string): PeriodCell => {
     const n = k === key ? current : issueNumber(index, k);
@@ -188,7 +188,7 @@ export function periodGrid(kind: ReportKind, key: string, index: ReportNavigatio
       ...Array.from({ length: lead }, (): PeriodCell => ({ key: null, label: "", state: "pad" })),
       ...Array.from({ length: days }, (_, i) => {
         const day = `${key.slice(0, 7)}-${pad(i + 1)}`;
-        return cell(day, monthDay(day));
+        return cell(day, monthDay(day, now));
       }),
     ];
     return { title: `${cnNumber(m)}月`, note: `本月 ${count(cells)} 期`, columns: 7, heads: ["一", "二", "三", "四", "五", "六", "日"], cells };

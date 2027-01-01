@@ -1,9 +1,13 @@
-import { useState, type ReactNode } from "react";
+import { createContext, useState, type ReactNode } from "react";
+import { beijingAt } from "@aihot/contracts/time";
 import type { ReportNavigationEntry, ReportKind } from "@aihot/contracts/site";
 import { BarButton, PhoneBar, type BackTarget } from "../../components/shell/PhoneBar";
 import { OutlineSheet, type OutlineEntry } from "../../components/ui/OutlineSheet";
 import { IconList } from "../../components/icons";
 import { KindSwitch, ReportArchive, ReportPhoneNav } from "./ReportNav";
+
+// SSR and a later browser navigation must interpret every issue against the same site day.
+export const ReportTime = createContext<number | undefined>(undefined);
 
 /**
  * Report pages sit beside their own archive column (desktop from `side`), flush against the site sidebar.
@@ -55,7 +59,9 @@ export function ReportLayout({ kind, index, current, today, outline = [], back, 
             {outline.length > 0 && <OutlineSheet title="本期目录" open={outlineOpen} onClose={() => setOutlineOpen(false)} outline={outline} />}
           </>
         )}
-        <div className="w-full lg:max-w-[1160px]">{children}</div>
+        <div className="w-full lg:max-w-[1160px]">
+          <ReportTime.Provider value={beijingAt(today, "00:00").getTime()}>{children}</ReportTime.Provider>
+        </div>
       </div>
     </div>
   );

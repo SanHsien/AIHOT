@@ -25,7 +25,7 @@ const readerBody=Array.from({length:30},(_,i)=>`<p>阅读段落 ${i}：先阅读
   +`<pre><code>${codeSource}</code></pre><pre><code>x = 1</code></pre>`
   +Array.from({length:12},(_,i)=>`<img src="/reader-image/${i}.svg" alt="正文配图 ${i}" width="640" height="360" loading="lazy">`).join('')
   +'<img src="/reader-image/tiny.svg" alt="小图标" width="16" height="16" loading="lazy"><a href="https://example.org"><img src="/reader-image/linked.svg" alt="链接图片" width="640" height="360" loading="lazy"></a>';
-const report = (kind:'daily'|'weekly'|'monthly'): ReportDetail => ({kind,key:kind==='daily'?'2026-10-04':kind==='weekly'?'2026-W40':'2026-10',issueNumber:1,title:'Fixture '+kind,generatedAt:at,lead:{title:'Fixture '+kind,leadParagraph:'Fixture report'},leadItemId:null,overview:null,highlights:[],sections:[],flashes:[],cover:null,metrics:{},readingMinutes:1,prev:null,next:null,mentions:[]});
+const report = (kind:'daily'|'weekly'|'monthly'): ReportDetail => ({kind,key:kind==='daily'?'2026-10-04':kind==='weekly'?'2026-W40':'2026-10',issueNumber:1,title:'Fixture '+kind,generatedAt:at,lead:{title:'Fixture '+kind,leadParagraph:'Fixture report'},leadItemId:null,overview:null,highlights:[],sections:[],flashes:[],cover:null,metrics:{},readingMinutes:1,prev:kind==='daily'?'2026-10-03':null,next:null,mentions:[]});
 const hits: string[] = [];
 let suggestionsVersion=1;
 let failing='';
@@ -328,5 +328,19 @@ test('the weekly archive state is independent of an expanded daily month',async(
     const weeks=page.getByRole('navigation',{name:'周报历史'});
     await expect(weeks.locator('a[href="/weekly/2026-W40"]')).toBeVisible();
     await expect(weeks.getByText('September daily issue',{exact:true})).toHaveCount(0);
+  }finally{await context.close();}
+});
+
+test('daily neighbours use the report date even when the browser clock is in a different year',async()=>{
+  const context=await chrome.newContext({viewport:{width:1280,height:800}});
+  const page=await context.newPage();
+  try{
+    const serverYear=beijingDate(Date.now()).slice(0,4);
+    const clientYear=serverYear==='2026'?'2027':'2026';
+    await page.clock.setFixedTime(new Date(clientYear+'-10-04T08:00:00Z'));
+    await visit(page,origin+'/weekly');
+    await page.getByRole('link',{name:'日报',exact:true}).click();
+    const label=serverYear==='2026'?'10月3日':'2026年10月3日';
+    await expect(page.getByRole('navigation',{name:'前后日报'})).toContainText('前一日 · '+label);
   }finally{await context.close();}
 });

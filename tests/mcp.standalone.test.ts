@@ -44,3 +44,20 @@ test("an MCP client opens no listen stream, and one that asks is refused at once
     await app.close();
   }
 });
+
+test("stateless MCP advertises only its supported methods in Allow", async () => {
+  const app = Fastify();
+  registerMcp(app);
+  try {
+    for (const method of ["OPTIONS", "GET", "HEAD", "DELETE", "PUT", "PATCH"] as const) {
+      const response = await app.inject({ method, url: "/api/mcp", headers: { host: "localhost", origin: "http://localhost:3000" } });
+      assert.equal(response.statusCode, method === "OPTIONS" ? 204 : 405, method);
+      assert.equal(response.headers.allow, "POST, OPTIONS", method);
+      assert.equal(response.headers["cache-control"], "no-store", method);
+      if (method === "OPTIONS") assert.equal(response.headers["access-control-allow-methods"], "POST, GET, DELETE, OPTIONS");
+      if (method === "HEAD") assert.equal(response.body, "");
+    }
+  } finally {
+    await app.close();
+  }
+});

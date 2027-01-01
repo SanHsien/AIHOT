@@ -97,4 +97,7 @@ test("a day of another Beijing year carries its year in the phone chip and the p
   const newYear = Date.parse("2027-01-01T08:00:00+08:00");
   assert.equal(neighbourLabel("daily", "2026-12-31", "prev", newYear), "前一日 · 2026年12月31日");
   assert.equal(neighbourLabel("daily", "2027-01-02", "next", newYear), "后一日 · 1月2日");
+  const dayLabel = (now: number) => periodGrid("daily", "2026-12-31", days, 400, now).cells.find((c) => c.key === "2026-12-31")?.label;
+  assert.equal(dayLabel(endOfYear), "12月31日 · 第 400 期");
+  assert.equal(dayLabel(newYear), "2026年12月31日 · 第 400 期");
 });

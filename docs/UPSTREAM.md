@@ -1,5 +1,37 @@
 # 上游審查紀錄
 
+## 2027-01-01 巡檢
+
+比對 `5b3218a..04e738b`，20 筆提交對應 20 個已合併 PR。比對依 GitHub 的合併 SHA，按提交順序列出。PR 審至 #767、Issue 審至 #766。分支仍為 main，沒有新標籤與發行版。水位只表示已審查。
+
+- #683 已關閉，未合併。重新比對 `9678b0832494`，仍是全域開啟 HTTP/2 的一行變更。保留本版連線策略，追蹤狀態改為 closed。
+- [#766](https://github.com/KKKKhazix/AIHOT/issues/766) 已關閉。反映上游單篇報導標題的比例與內文不符。未見對應產品程式修補，不改本版文章、分類或提示詞。
+- 對 3,134 個新增行檢查零寬／雙向控制字元、夾在文字中的 40 個以上空白、eval、new Function 與下載後傳給 shell 的型態，未命中。這次只檢查指定型態。
+- 感謝 Henry May、數字生命卡茲克與 KKKKhazix/AIHOT 的修正，採用部分依 [MIT 授權](../LICENSE)。#763 保留現有 SDK、Host、Origin、CORS、大小限制與驗證順序，僅讓 Allow 反映實際方法並限制服務計數。#767 由 ReportLayout 提供整頁共用日期，保留本版數字時間參數及單語版面。兩項都使用本版測試重現，未執行上游腳本。
+
+| PR | 合併提交 | 裁決與依據 |
+|---|---|---|
+| [#747](https://github.com/KKKKhazix/AIHOT/pull/747) | [`fdde1d3`](https://github.com/KKKKhazix/AIHOT/commit/fdde1d309e1750cd553175ace4820ff1b34f8f86) | 延後。模組增加監看時窗型別，先等多時窗使用端與排程一起驗證。 |
+| [#748](https://github.com/KKKKhazix/AIHOT/pull/748) | [`9826fd2`](https://github.com/KKKKhazix/AIHOT/commit/9826fd2bb46a7e12311c24eafcc4395f3c62db51) | 延後。來源、事實與標題去重要先以隔離 PostgreSQL 比對總數、翻頁與主題篩選，避免漏稿。依 G1、G9。 |
+| [#749](https://github.com/KKKKhazix/AIHOT/pull/749) | [`3d729f7`](https://github.com/KKKKhazix/AIHOT/commit/3d729f7c7f71cb2e823d4be9478cd0d795e6b96b) | 延後。相容舊探針的多時窗回傳格式與 #747 一起驗。 |
+| [#750](https://github.com/KKKKhazix/AIHOT/pull/750) | [`0d7f194`](https://github.com/KKKKhazix/AIHOT/commit/0d7f194ea07490641be313a10e610a0e9c2f07f8) | 延後。排行榜與報導頁的熱度快取銜接需同時帶入新排名資料，待前後端快取共同驗收。 |
+| [#751](https://github.com/KKKKhazix/AIHOT/pull/751) | [`5c33c98`](https://github.com/KKKKhazix/AIHOT/commit/5c33c9885962c9fdcc80ac2bb3521103fce42f83) | 延後。分享選單、海報與剪貼簿降級流程涉及 34 檔，13 檔在本版沒有對應檔案。依 G4。 |
+| [#752](https://github.com/KKKKhazix/AIHOT/pull/752) | [`734b0d6`](https://github.com/KKKKhazix/AIHOT/commit/734b0d602640da6754d14eaac80b124f851daf71) | 延後。海報排字、橫式版面與趨勢圖依賴新介面，32 檔中 15 檔在本版沒有對應檔案。依 G4。 |
+| [#753](https://github.com/KKKKhazix/AIHOT/pull/753) | [`8dab92b`](https://github.com/KKKKhazix/AIHOT/commit/8dab92be69f9ddd6638742d05868ef3f247e137d) | 延後。主題歷史、里程碑及海報需新版讀取器，5 檔僅 1 檔在本版存在。 |
+| [#754](https://github.com/KKKKhazix/AIHOT/pull/754) | [`a3937d1`](https://github.com/KKKKhazix/AIHOT/commit/a3937d1d356af5d21d95e6c213cd049bbb801bce) | 延後。缺值、跨資料頻率的 24 小時熱度曲線需與 #755 的更新期限一併驗證。 |
+| [#755](https://github.com/KKKKhazix/AIHOT/pull/755) | [`284b016`](https://github.com/KKKKhazix/AIHOT/commit/284b01637b8b2375fc99e375ab70589ac1aace52) | 延後。後端回傳下一次觀測截止時間，待隔離資料庫可比對 SSR 及導覽快取時效再整合。 |
+| [#756](https://github.com/KKKKhazix/AIHOT/pull/756) | [`5d0d485`](https://github.com/KKKKhazix/AIHOT/commit/5d0d4850c171b43b9cc0c103d99884a24b9b62ba) | 延後。六小時趨勢與相關報導去重涉及 29 檔，需用相同排名資料驗證列表與明細。 |
+| [#757](https://github.com/KKKKhazix/AIHOT/pull/757) | [`6188f69`](https://github.com/KKKKhazix/AIHOT/commit/6188f69020b71b524effd2d3720ce31575e1a691) | 延後。熱度提示、預先計算的取樣點與完整小時資料須與 #754、#755 同驗。 |
+| [#758](https://github.com/KKKKhazix/AIHOT/pull/758) | [`9564bd6`](https://github.com/KKKKhazix/AIHOT/commit/9564bd6dfd9218029736198e1f2263a02ec169e6) | 延後。縮圖與報導共用熱度數值顯示，依賴新版曲線資料。併 #757 驗。 |
+| [#759](https://github.com/KKKKhazix/AIHOT/pull/759) | [`a835e16`](https://github.com/KKKKhazix/AIHOT/commit/a835e161c67f872fe9f825e144a049295df120f7) | 延後。分頁滑塊的量測保護涉及不同的動畫版本。本版尚未重現軌道量測失敗，依 G4 驗卸載與減少動態效果。 |
+| [#760](https://github.com/KKKKhazix/AIHOT/pull/760) | [`9a51b86`](https://github.com/KKKKhazix/AIHOT/commit/9a51b86401c71c60a43a5bf02062c259928c8f81) | 延後。熱度圖先按伺服器寬度繪製再量測，依賴新版熱度曲線。併 G4 驗水合及縮放。 |
+| [#761](https://github.com/KKKKhazix/AIHOT/pull/761) | [`657f1e4`](https://github.com/KKKKhazix/AIHOT/commit/657f1e43647a1eade70e735791d2616bb4bf710b) | 不採用。額外的管理員登入狀態介面在本版沒有對應需求，不變更權限。 |
+| [#762](https://github.com/KKKKhazix/AIHOT/pull/762) | [`97fc39f`](https://github.com/KKKKhazix/AIHOT/commit/97fc39f37a4ed00b8af938e51cce1afa1a52a72b) | 不採用。同步狀態與登入模組介面依賴 #761 的新版帳號功能。 |
+| [#764](https://github.com/KKKKhazix/AIHOT/pull/764) | [`7679319`](https://github.com/KKKKhazix/AIHOT/commit/767931950a1c3cf671706430853343aa5fe52acc) | 不適用。本版沒有 stream-compat 行內補丁與配套測試，不新增舊瀏覽器腳本。 |
+| [#765](https://github.com/KKKKhazix/AIHOT/pull/765) | [`c442b47`](https://github.com/KKKKhazix/AIHOT/commit/c442b4732ed8290375c7e9fc490a7608ee504b3d) | 不採用。變更示例產業的 Sand.ai 名稱、標籤與英文資料，屬維護者決定的分類範圍。 |
+| [#763](https://github.com/KKKKhazix/AIHOT/pull/763) | [`6b42205`](https://github.com/KKKKhazix/AIHOT/commit/6b4220510cf9b64a37698f49f55fd08a512d3f99) | 部分採用。已重現 Allow 列出不能使用的方法，修正 OPTIONS、405 與統計。此版初始化交由 SDK，沒有上游的初始化捷徑，該段不移植。 |
+| [#767](https://github.com/KKKKhazix/AIHOT/pull/767) | [`04e738b`](https://github.com/KKKKhazix/AIHOT/commit/04e738b799e7064f8acfeba3d853a79db6df4296) | 部分採用。已重現跨年顯示不一致，以本版報表版型供應載入日期，另涵蓋月曆圓點。未引入英文站與本版不存在的主題模組。 |
+
 ## 2026-12-29 巡檢
 
 審查範圍為 `7c87fef..5b3218a`（23 筆 commit，標題都是「同步引擎」），PR #723～#745、issue #746。沒有可獨立套用的修正，全部維持延後；分組理由見 2026-12-22 的類別表。
